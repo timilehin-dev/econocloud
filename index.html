@@ -101,7 +101,8 @@ h1{font-family:var(--f-head);font-weight:700;font-size:clamp(2.5rem,5.6vw,4.5rem
 .strip pre,.codeblock pre{margin:0;font-family:var(--f-mono);font-size:11.5px;line-height:1.7;color:var(--dark-code);white-space:pre;overflow-x:auto}
 .copybtn{font-family:var(--f-mono);font-size:10px;letter-spacing:.08em;border:1px solid #55555E;background:transparent;color:var(--dark-code);padding:4px 10px;cursor:pointer;text-transform:uppercase}
 .copybtn:hover{background:#F2F2F4;color:var(--ink);border-color:#F2F2F4}
-.codeblock .copybtn{position:absolute;top:8px;right:8px;z-index:2}
+.cb-bar{display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:7px 9px;border-bottom:1px solid #3A3A44;background:var(--ink)}
+.strip .codeblock{border:1px solid #3A3A44}
 
 /* ---- numbered plates ---- */
 .sec{border-bottom:1px solid var(--ink);padding:54px 0;scroll-margin-top:12px}
@@ -136,7 +137,7 @@ table.plate{width:100%;border-collapse:collapse;font-family:var(--f-mono);font-s
 .cat-row{padding:7px 0;border-bottom:1px solid #EFEFF1}
 .cat-row:last-child{border-bottom:0}
 .cat-row .nm{font-family:var(--f-head);font-weight:600;font-size:13.5px}
-.cat-row .ep{font-family:var(--f-mono);font-size:9.5px;color:var(--mut);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cat-row .ep{font-family:var(--f-mono);font-size:9.5px;color:var(--mut);margin-top:2px;white-space:normal;overflow-wrap:anywhere}
 
 /* ---- provenance ---- */
 .prov{display:grid;grid-template-columns:1fr;gap:32px}
@@ -205,7 +206,7 @@ code{font-family:var(--f-mono);font-size:.84em;background:#F2F2F4;padding:1px 5p
 
 /* ---- print ---- */
 @media print{
-  .notice,.copybtn,.hd-nav,.toast,.btn{display:none!important}
+  .notice,.cb-bar,.hd-nav,.toast,.btn{display:none!important}
   body{background:#fff}
 }
 </style>
@@ -271,18 +272,18 @@ code{font-family:var(--f-mono);font-size:.84em;background:#F2F2F4;padding:1px 5p
   <div class="wrap strip-grid">
     <div>
       <span class="tick">MCP clients · Claude / Codex / Cursor / OpenClaw / Hermes</span>
-      <div class="codeblock"><button class="copybtn" type="button" data-msg="Copied MCP install command">COPY</button>
+      <div class="codeblock"><div class="cb-bar"><button class="copybtn" type="button" data-msg="Copied MCP install command">COPY</button></div>
       <pre>claude mcp add --transport http econocloud https://adukesdesign--econocloud-engine-econocloudgateway-web.us-east.modal.run/mcp</pre></div>
     </div>
     <div>
       <span class="tick">GPT actions · Gemini extensions</span>
-      <div class="codeblock"><button class="copybtn" type="button" data-msg="Copied schema note">COPY</button>
+      <div class="codeblock"><div class="cb-bar"><button class="copybtn" type="button" data-msg="Copied schema note">COPY</button></div>
       <pre>import GET https://adukesdesign--econocloud-engine-econocloudgateway-web.us-east.modal.run/openapi.json as the action schema
 follow the 9-call lifecycle · rule 0 applies verbatim</pre></div>
     </div>
     <div>
       <span class="tick">Plain REST · any language</span>
-      <div class="codeblock"><button class="copybtn" type="button" data-msg="Copied ingest curl">COPY</button>
+      <div class="codeblock"><div class="cb-bar"><button class="copybtn" type="button" data-msg="Copied ingest curl">COPY</button></div>
       <pre>curl https://adukesdesign--econocloud-engine-econocloudgateway-web.us-east.modal.run/v1/sessions/ingest -X POST \
   -H "Content-Type: application/json" \
   -d '{"csv_text":"YEAR,RGP\n1980,4.20\n1981,5.12","frequency":"A"}'</pre></div>
@@ -487,8 +488,8 @@ T-Bounds Test (t-statistic on RGP(-1) in the UECM above): -7.8107
     <div class="tick sig" style="font-weight:700">Plate 05 · Universal Handoff</div>
     <div class="sec-h"><h2>Paste this into any chat agent.</h2></div>
     <p class="sec-p">Works with Gemini web, ChatGPT, Claude, or a local coding agent. The agent fetches <b>/agents.md</b>, learns the protocol by itself, and starts calling tools. Replace the two bracketed fields and send.</p>
-    <div class="codeblock" style="border:1px solid var(--ink);background:var(--ink)"><button class="copybtn" type="button" data-msg="Copied handoff prompt">COPY PROMPT</button>
-    <pre style="padding:20px 18px">Connect to EconoCloud, an agent-first econometrics engine.
+    <div class="codeblock" style="border:1px solid var(--ink);background:var(--ink)"><div class="cb-bar"><button class="copybtn" type="button" data-msg="Copied handoff prompt">COPY PROMPT</button></div>
+    <pre style="padding:20px 18px;white-space:pre-wrap;overflow-wrap:anywhere">Connect to EconoCloud, an agent-first econometrics engine.
 
 1. Fetch and read https://adukesdesign--econocloud-engine-econocloudgateway-web.us-east.modal.run/agents.md and follow it exactly.
 2. Base URL for every call: https://adukesdesign--econocloud-engine-econocloudgateway-web.us-east.modal.run (no API key required, public launch).
