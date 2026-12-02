@@ -94,27 +94,27 @@ h1{font-family:var(--f-head);font-weight:700;font-size:clamp(2.5rem,5.6vw,4.5rem
 /* ---- dark connect strip ---- */
 .strip{background:var(--ink);color:#F2F2F4;border-bottom:1px solid var(--ink)}
 .strip-in{padding:34px 0 30px}
-.conn-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
-.conn-tab{font-family:var(--f-mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;font-weight:600;color:#C9C9CF;background:transparent;border:1px solid #3A3A44;padding:8px 13px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
-.conn-tab .dot{width:6px;height:6px;background:#55555E;flex:0 0 auto}
-.conn-tab:hover{border-color:#6E6E78;color:#fff}
-.conn-tab.is-active{border-color:var(--sig);background:#1B1B22;color:#fff}
-.conn-tab.is-active .dot{background:var(--sig)}
-.conn-panel{display:none}
-.conn-panel.is-active{display:block}
-.conn-panel .codeblock{border:1px solid #3A3A44;background:#0C0C10}
-.conn-panel .cb-bar{padding:8px 11px;border-bottom:1px solid #26262E;background:#0C0C10}
-.conn-panel .codeblock pre{margin:0;font-family:var(--f-mono);font-size:12px;line-height:1.7;color:var(--dark-code);white-space:pre;overflow-x:auto;padding:14px 15px}
-@media(max-width:640px){.conn-panel .codeblock pre{white-space:pre-wrap;overflow-x:hidden;word-break:break-word}}
+.conn-grid{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:760px){.conn-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}}
+.conn-card{background:#0C0C10;border:1px solid #3A3A44;display:flex;flex-direction:column;transition:border-color .15s ease}
+.conn-card:hover{border-color:#55555E}
+.conn-card .card-head{display:flex;align-items:baseline;gap:11px;padding:15px 16px 13px;border-bottom:1px solid #26262E}
+.conn-card .card-head .idx{font-family:var(--f-mono);font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--sig)}
+.conn-card .card-head .name{font-family:var(--f-head);font-weight:600;font-size:15px;letter-spacing:-.01em;color:#fff}
+.conn-card .sub{padding:11px 16px 0;font-family:var(--f-mono);font-size:10.5px;line-height:1.6;color:var(--faint);letter-spacing:.02em}
+.conn-card .codeblock{margin:12px 16px 0;background:#08080C;border:1px solid #26262E;display:flex;flex-direction:column}
+.conn-card .cb-bar{border-bottom:1px solid #26262E;background:#08080C}
+.conn-card .cb-bar .hint{font-family:var(--f-mono);font-size:9.5px;letter-spacing:.08em;color:var(--faint);text-transform:uppercase;margin-right:auto}
+.conn-card .codeblock pre{margin:0;font-family:var(--f-mono);font-size:11px;line-height:1.65;color:var(--dark-code);white-space:pre-wrap;overflow-wrap:anywhere;overflow-x:hidden;padding:12px;flex:1}
+.conn-card .card-foot{display:flex;align-items:center;gap:10px;padding:11px 16px;margin:12px 0 0;border-top:1px solid #26262E}
+.conn-card .card-foot .meta{font-family:var(--f-mono);font-size:9.5px;letter-spacing:.08em;color:var(--faint);text-transform:uppercase}
+.conn-card .card-foot .meta b{color:var(--sig-dk);font-weight:600}
+
+/* ---- shared code blocks + copy buttons ---- */
 .codeblock{position:relative}
-.strip pre,.codeblock pre{margin:0;font-family:var(--f-mono);font-size:11.5px;line-height:1.7;color:var(--dark-code);white-space:pre;overflow-x:auto}
 .copybtn{font-family:var(--f-mono);font-size:10px;letter-spacing:.08em;border:1px solid #55555E;background:transparent;color:var(--dark-code);padding:4px 10px;cursor:pointer;text-transform:uppercase}
 .copybtn:hover{background:#F2F2F4;color:var(--ink);border-color:#F2F2F4}
 .cb-bar{display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:7px 9px;border-bottom:1px solid #3A3A44;background:var(--ink)}
-.strip .codeblock{border:1px solid #3A3A44}
-.strip pre{font-size:10.5px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;overflow-x:hidden;word-break:break-word}
-.strip .codeblock{border:1px solid #3A3A44}
-.strip pre{font-size:10.5px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;overflow-x:hidden;word-break:break-word}
 
 /* ---- numbered plates ---- */
 .sec{border-bottom:1px solid var(--ink);padding:54px 0;scroll-margin-top:12px}
@@ -282,25 +282,31 @@ code{font-family:var(--f-mono);font-size:.84em;background:#F2F2F4;padding:1px 5p
 <!-- CONNECT STRIP -->
 <div class="strip" id="connect">
   <div class="wrap strip-in">
-    <div class="conn-tabs" role="tablist" aria-label="Ways to connect">
-      <button class="conn-tab is-active" type="button" role="tab" aria-selected="true" data-tab="mcp" id="tab-mcp" aria-controls="panel-mcp"><span class="dot"></span>MCP · Claude / Codex / Cursor / OpenClaw / Hermes</button>
-      <button class="conn-tab" type="button" role="tab" aria-selected="false" data-tab="actions" id="tab-actions" aria-controls="panel-actions"><span class="dot"></span>GPT actions · Gemini extensions</button>
-      <button class="conn-tab" type="button" role="tab" aria-selected="false" data-tab="rest" id="tab-rest" aria-controls="panel-rest"><span class="dot"></span>Plain REST · any language</button>
-    </div>
-    <div class="conn-panel is-active" id="panel-mcp" role="tabpanel" aria-labelledby="tab-mcp">
-      <div class="codeblock"><div class="cb-bar"><span class="tick" style="color:var(--sig-dk);font-weight:600">One command · copy into your MCP client</span><span style="flex:1"></span><button class="copybtn" type="button" data-msg="Copied MCP install command">COPY</button></div>
-      <pre>claude mcp add --transport http econocloud https://adukesdesign--econocloud-engine-econocloudgateway-web.us-east.modal.run/mcp</pre></div>
-    </div>
-    <div class="conn-panel" id="panel-actions" role="tabpanel" aria-labelledby="tab-actions" hidden>
-      <div class="codeblock"><div class="cb-bar"><span class="tick" style="color:var(--sig-dk);font-weight:600">Import the REST schema as your action / extension schema</span><span style="flex:1"></span><button class="copybtn" type="button" data-msg="Copied schema note">COPY</button></div>
-      <pre>import GET https://adukesdesign--econocloud-engine-econocloudgateway-web.us-east.modal.run/openapi.json as the action schema
-follow the 9-call lifecycle · rule 0 applies verbatim</pre></div>
-    </div>
-    <div class="conn-panel" id="panel-rest" role="tabpanel" aria-labelledby="tab-rest" hidden>
-      <div class="codeblock"><div class="cb-bar"><span class="tick" style="color:var(--sig-dk);font-weight:600">Ingest a CSV with one curl call · works in any language</span><span style="flex:1"></span><button class="copybtn" type="button" data-msg="Copied ingest curl">COPY</button></div>
-      <pre>curl https://adukesdesign--econocloud-engine-econocloudgateway-web.us-east.modal.run/v1/sessions/ingest -X POST \
+    <div class="conn-grid">
+      <article class="conn-card">
+        <div class="card-head"><span class="idx">01</span><span class="name">MCP</span></div>
+        <p class="sub">Streamable HTTP &middot; Claude, Codex, Cursor, OpenClaw, Hermes</p>
+        <div class="codeblock"><div class="cb-bar"><span class="hint">one command</span><button class="copybtn" type="button" data-msg="Copied MCP install command">COPY</button></div>
+        <pre>claude mcp add --transport http econocloud https://adukesdesign--econocloud-engine-econocloudgateway-web.us-east.modal.run/mcp</pre></div>
+        <div class="card-foot"><span class="meta"><b>30 tools</b> &middot; stateless</span></div>
+      </article>
+      <article class="conn-card">
+        <div class="card-head"><span class="idx">02</span><span class="name">GPT &amp; Gemini</span></div>
+        <p class="sub">GPT actions &middot; Gemini extensions &middot; import the REST schema</p>
+        <div class="codeblock"><div class="cb-bar"><span class="hint">action schema</span><button class="copybtn" type="button" data-msg="Copied schema note">COPY</button></div>
+        <pre>import GET https://adukesdesign--econocloud-engine-econocloudgateway-web.us-east.modal.run/openapi.json as the action schema
+follow the 9-call lifecycle &middot; rule 0 applies verbatim</pre></div>
+        <div class="card-foot"><span class="meta"><b>openapi.json</b> &middot; GPT / Gemini</span></div>
+      </article>
+      <article class="conn-card">
+        <div class="card-head"><span class="idx">03</span><span class="name">Plain REST</span></div>
+        <p class="sub">Any language &middot; no client needed &middot; one curl call</p>
+        <div class="codeblock"><div class="cb-bar"><span class="hint">ingest curl</span><button class="copybtn" type="button" data-msg="Copied ingest curl">COPY</button></div>
+        <pre>curl https://adukesdesign--econocloud-engine-econocloudgateway-web.us-east.modal.run/v1/sessions/ingest -X POST \
   -H "Content-Type: application/json" \
   -d '{"csv_text":"YEAR,RGP\n1980,4.20\n1981,5.12","frequency":"A"}'</pre></div>
+        <div class="card-foot"><span class="meta"><b>/v1/...</b> &middot; any runtime</span></div>
+      </article>
     </div>
   </div>
 </div>
@@ -570,32 +576,6 @@ DATA: <paste CSV text, or a URL I can fetch></pre></div>
   Array.prototype.forEach.call(document.querySelectorAll('[data-copy-text]'),function(b){
     b.addEventListener('click',function(){
       copyText(b.getAttribute('data-copy-text'),b.getAttribute('data-msg')||'Copied to clipboard');
-    });
-  });
-  /* ---- connect-strip tabs ---- */
-  var tabs=document.querySelectorAll('.conn-tab');
-  var panels=document.querySelectorAll('.conn-panel');
-  function showTab(name){
-    Array.prototype.forEach.call(tabs,function(t){
-      var on=t.getAttribute('data-tab')===name;
-      t.classList.toggle('is-active',on);
-      t.setAttribute('aria-selected',on?'true':'false');
-    });
-    Array.prototype.forEach.call(panels,function(p){
-      var on=p.id==='panel-'+name;
-      p.classList.toggle('is-active',on);
-      if(on){p.removeAttribute('hidden');}else{p.setAttribute('hidden','');}
-    });
-  }
-  Array.prototype.forEach.call(tabs,function(t,i){
-    t.addEventListener('click',function(){showTab(t.getAttribute('data-tab'));});
-    t.addEventListener('keydown',function(e){
-      var idx=-1;
-      if(e.key==='ArrowRight'){idx=(i+1)%tabs.length;}
-      else if(e.key==='ArrowLeft'){idx=(i-1+tabs.length)%tabs.length;}
-      else if(e.key==='Home'){idx=0;}
-      else if(e.key==='End'){idx=tabs.length-1;}
-      if(idx>-1){e.preventDefault();tabs[idx].focus();showTab(tabs[idx].getAttribute('data-tab'));}
     });
   });
 })();
