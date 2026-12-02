@@ -1,0 +1,19 @@
+# EconoCloud
+
+> Agent-first statistical and econometric analysis platform. Deterministic 64-bit
+> econometrics engine with EViews 12/14 numerical parity; 30 first-class tools served
+> over REST and MCP. Public launch: no API key, no sign-up.
+
+## Start here (served by the gateway)
+- [agents.md](https://adukesdesign--econocloud-engine-econocloudgateway-web.us-east.modal.run/agents.md): integration and protocol guide for AI agents
+- [llms-full.txt](https://adukesdesign--econocloud-engine-econocloudgateway-web.us-east.modal.run/llms-full.txt): complete 30-tool specification
+- [OpenAPI schema](https://adukesdesign--econocloud-engine-econocloudgateway-web.us-east.modal.run/openapi.json): REST schema for GPT actions and Gemini extensions
+- [mcp.json](https://adukesdesign--econocloud-engine-econocloudgateway-web.us-east.modal.run/mcp.json): MCP client config (Streamable HTTP at https://adukesdesign--econocloud-engine-econocloudgateway-web.us-east.modal.run/mcp)
+
+## This site
+- [/](/): landing page: protocol, tool index, provenance, universal handoff prompt
+- [/docs.html](/docs.html): datasheet, the complete agent specification
+
+## Policy
+Rule 0: agents never compute statistics or transform data locally; every number
+comes from an engine tool call.

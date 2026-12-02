@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>EconoCloud Datasheet: Complete Agent Specification (v0.4.2)</title>
+<meta name="description" content="Complete agent specification for EconoCloud: base URL, open access terms, discovery files, tool-only discipline, the 9-call workflow, all 30 tools, output contract, platform integration and parity policy." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23101014'/%3E%3Crect x='7' y='7' width='18' height='18' fill='%23E8490F'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" /><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+<style>
+/* ============ ECONOCLOUD · THE MACHINE BUREAU · v0.4.2 ============ */
+:root{
+  --ink:#101014;
+  --body:#33333B;
+  --mut:#6E6E78;
+  --faint:#8A8A93;
+  --hair:#E3E3E6;
+  --soft:#C9C9CF;
+  --paper:#FFFFFF;
+  --alt:#FAFAFB;
+  --sig:#E8490F;
+  --sig-dk:#FF7A52;
+  --sig-dn:#C23A08;
+  --dark-code:#D8D8DE;
+  --f-head:'Space Grotesk','Helvetica Neue',Arial,sans-serif;
+  --f-mono:'IBM Plex Mono',ui-monospace,'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace;
+  --f-ui:'Inter',-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-ui);font-size:15px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit}
+::selection{background:var(--sig);color:#fff}
+:focus-visible{outline:2px solid var(--sig);outline-offset:2px}
+img{max-width:100%}
+.wrap{max-width:1400px;margin:0 auto;padding:0 18px}
+@media(min-width:640px){.wrap{padding:0 32px}}
+.tick{font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.sig{color:var(--sig)}
+.sigbg{background:var(--sig);color:#fff}
+
+/* ---- agent notice strip ---- */
+.notice{background:var(--ink);color:#F2F2F4;border-bottom:1px solid var(--ink)}
+.notice-in{display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px;padding:10px 0}
+.notice .lbl{background:var(--sig);color:#fff;font-family:var(--f-mono);font-size:10px;font-weight:700;letter-spacing:.12em;padding:3px 9px;text-transform:uppercase}
+.notice a{font-family:var(--f-mono);font-size:11px;letter-spacing:.04em;color:#fff;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--sig)}
+.notice a:hover{text-decoration-color:#fff}
+.notice .mut{color:var(--faint);font-family:var(--f-mono);font-size:11px;letter-spacing:.04em}
+.notice .push{margin-left:auto}
+
+/* ---- header band ---- */
+.hd{border-bottom:1px solid var(--ink)}
+.hd-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:14px 0}
+.hd-left{display:flex;align-items:center;gap:13px;flex-wrap:wrap}
+.hd-sig{font-family:var(--f-head);font-weight:700;font-size:14px;letter-spacing:.02em;background:var(--sig);color:#fff;padding:5px 10px}
+.hd-title{font-family:var(--f-head);font-weight:600;font-size:18px;letter-spacing:-.01em}
+.hd-tag{color:var(--mut)}
+@media(max-width:900px){.hd-tag{display:none}}
+.hd-nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.hd-nav a{font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none}
+.hd-nav a:hover{color:var(--sig)}
+.hd-btn{font-family:var(--f-mono);font-size:12px;font-weight:600;letter-spacing:.02em;background:var(--sig);color:#fff;padding:9px 14px;text-decoration:none;display:inline-block}
+.hd-btn:hover{background:var(--sig-dn)}
+
+/* ---- buttons ---- */
+.btn{font-family:var(--f-mono);font-size:12px;font-weight:600;letter-spacing:.02em;padding:13px 18px;border:1px solid var(--ink);background:transparent;color:var(--ink);text-decoration:none;cursor:pointer;display:inline-block}
+.btn:hover{background:var(--ink);color:#fff}
+.btn-2{border-width:2px}
+.btn-sig{background:var(--sig);border-color:var(--sig);color:#fff}
+.btn-sig:hover{background:var(--sig-dn);border-color:var(--sig-dn);color:#fff}
+
+/* ---- hero plate ---- */
+.hero{border-bottom:1px solid var(--ink)}
+.hero-grid{display:grid;grid-template-columns:1fr}
+.hero-left{padding:46px 0}
+.hero-right{padding:0 0 46px;border-top:1px solid var(--hair)}
+@media(min-width:1000px){
+  .hero-grid{grid-template-columns:minmax(0,8fr) minmax(0,4fr)}
+  .hero-left{padding:58px 42px 58px 0;border-right:1px solid var(--ink);border-top:0}
+  .hero-right{padding:58px 0 58px 42px;border-top:0}
+}
+h1{font-family:var(--f-head);font-weight:700;font-size:clamp(2.5rem,5.6vw,4.5rem);line-height:.99;letter-spacing:-.028em;margin:0 0 22px;text-transform:uppercase}
+.lede{font-size:15.5px;line-height:1.66;color:var(--body);max-width:660px;margin:0 0 14px}
+.terms{font-size:13px;line-height:1.62;color:var(--mut);max-width:660px;margin:0 0 28px}
+.terms b{color:var(--ink)}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 22px}
+@media(min-width:1000px){.stats{grid-template-columns:minmax(0,1fr)}}
+.stat{border-left:3px solid var(--ink);padding-left:16px}
+.stat .n{font-family:var(--f-head);font-weight:700;font-size:clamp(2.4rem,3.4vw,3.4rem);line-height:1}
+.stat .l{font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;margin-top:7px}
+.stat .s{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;color:var(--mut);margin-top:3px}
+
+/* ---- dark connect strip ---- */
+.strip{background:var(--ink);color:#F2F2F4;border-bottom:1px solid var(--ink)}
+.strip-grid{display:grid;grid-template-columns:1fr;gap:30px;padding:34px 0}
+.strip-grid>div{min-width:0}
+@media(min-width:960px){.strip-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.strip .tick{color:var(--sig-dk);font-weight:600;display:block;margin-bottom:11px}
+.codeblock{position:relative}
+.strip pre,.codeblock pre{margin:0;font-family:var(--f-mono);font-size:11.5px;line-height:1.7;color:var(--dark-code);white-space:pre;overflow-x:auto}
+.copybtn{font-family:var(--f-mono);font-size:10px;letter-spacing:.08em;border:1px solid #55555E;background:transparent;color:var(--dark-code);padding:4px 10px;cursor:pointer;text-transform:uppercase}
+.copybtn:hover{background:#F2F2F4;color:var(--ink);border-color:#F2F2F4}
+.codeblock .copybtn{position:absolute;top:8px;right:8px;z-index:2}
+
+/* ---- numbered plates ---- */
+.sec{border-bottom:1px solid var(--ink);padding:54px 0;scroll-margin-top:12px}
+.sec.alt{background:var(--alt)}
+.sec-h{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:28px}
+.sec-h .tick{color:var(--sig);font-weight:700}
+.sec-note{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;color:var(--mut)}
+h2{font-family:var(--f-head);font-weight:700;font-size:clamp(1.7rem,3vw,2.6rem);letter-spacing:-.02em;margin:8px 0 0}
+.sec-p{font-size:14px;line-height:1.66;color:var(--mut);max-width:760px;margin:12px 0 26px}
+.sec-p b{color:var(--ink)}
+
+/* ---- protocol table ---- */
+.scrolltable{overflow-x:auto;border:1px solid var(--ink);background:#fff}
+table.plate{width:100%;border-collapse:collapse;font-family:var(--f-mono);font-size:11.5px;min-width:760px}
+.plate th{background:var(--ink);color:#fff;text-align:left;padding:9px 12px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:600}
+.plate td{padding:10px 12px;border-top:1px solid var(--hair);vertical-align:top}
+.plate tr:nth-child(even) td{background:var(--alt)}
+.plate .num{color:var(--sig);font-weight:700;white-space:nowrap}
+.plate .tool{font-weight:600;white-space:nowrap}
+.plate .ep{color:var(--mut);white-space:nowrap}
+.plate .why{color:var(--body);font-family:var(--f-ui);font-size:12.5px;line-height:1.55;min-width:300px}
+
+/* ---- tool index grid ---- */
+.catgrid{display:grid;gap:1px;background:var(--ink);border:1px solid var(--ink);grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:559px){.catgrid{grid-template-columns:1fr}}
+@media(min-width:1000px){.catgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.cat-row .nm{overflow-wrap:anywhere}
+.cat{background:#fff;padding:16px 16px 10px}
+.cat-h{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:7px;margin-bottom:6px}
+.cat-h .t{font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+.cat-h .c{font-family:var(--f-mono);font-size:10px;font-weight:700;color:var(--sig)}
+.cat-row{padding:7px 0;border-bottom:1px solid #EFEFF1}
+.cat-row:last-child{border-bottom:0}
+.cat-row .nm{font-family:var(--f-head);font-weight:600;font-size:13.5px}
+.cat-row .ep{font-family:var(--f-mono);font-size:9.5px;color:var(--mut);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ---- provenance ---- */
+.prov{display:grid;grid-template-columns:1fr;gap:32px}
+.prov>div{min-width:0}
+@media(min-width:1000px){.prov{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}
+.darkpre{background:var(--ink);padding:18px;overflow-x:auto}
+.darkpre pre{margin:0;font-family:var(--f-mono);font-size:10.5px;line-height:1.6;color:var(--dark-code)}
+.figcard{border:2px solid var(--ink);padding:16px;margin-bottom:16px;background:#fff}
+.figcard img{width:100%;display:block;border:1px solid var(--hair)}
+.figcard .cap{font-family:var(--f-mono);font-size:10px;letter-spacing:.06em;color:var(--mut);margin-top:10px}
+.figcard .cap b{color:var(--ink);letter-spacing:.14em;text-transform:uppercase}
+.statcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.statcard{border:1px solid var(--ink);padding:15px;background:#fff}
+.statcard .k{font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-bottom:7px}
+.statcard .v{font-family:var(--f-head);font-weight:700;font-size:30px;line-height:1}
+.statcard .v.sig{color:var(--sig)}
+.statcard .d{font-family:var(--f-mono);font-size:10px;color:var(--mut);margin-top:6px}
+
+/* ---- closing band + footer ---- */
+.closeband{padding:34px 0}
+.close-flex{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+.close-flex .tick{color:var(--mut)}
+.foot{border-top:2px solid var(--ink);padding:16px 0 44px}
+.foot-flex{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+.foot .tick{color:var(--mut)}
+
+/* ---- docs layout ---- */
+.docgrid{display:grid;grid-template-columns:1fr;gap:36px;padding:42px 0 10px}
+.docgrid>aside,.docgrid>article{min-width:0}
+@media(min-width:1020px){
+  .docgrid{grid-template-columns:minmax(0,3fr) minmax(0,9fr)}
+  .docside{position:sticky;top:18px;align-self:start}
+}
+.docnav{display:flex;flex-direction:column;border:1px solid var(--ink)}
+.docnav a{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;font-family:var(--f-mono);font-size:11px;letter-spacing:.05em;text-decoration:none;border-top:1px solid var(--hair)}
+.docnav a:first-child{border-top:0}
+.docnav a .no{color:var(--sig);font-weight:700}
+.docnav a:hover{background:var(--ink);color:#fff}
+.docmeta{border:1px solid var(--soft);padding:12px;font-family:var(--f-mono);font-size:10.5px;color:var(--mut);line-height:1.8;margin-top:14px}
+.docmeta a{color:var(--ink)}
+.docmeta a:hover{color:var(--sig)}
+.doc-sec{scroll-margin-top:12px}
+.doc-h2{font-family:var(--f-head);font-weight:700;font-size:1.5rem;letter-spacing:-.02em;border-left:6px solid var(--sig);padding-left:12px;margin:2.6rem 0 1rem}
+.doc-sec:first-child .doc-h2{margin-top:.2rem}
+.doc-p{font-size:.93rem;line-height:1.68;color:var(--body);margin:.7rem 0;max-width:70ch}
+.doc-p b{color:var(--ink)}
+.doc-li{font-size:.93rem;line-height:1.62;color:var(--body);margin:.55rem 0;padding-left:18px;position:relative}
+.doc-li::before{content:"";position:absolute;left:0;top:.6em;width:9px;height:2px;background:var(--sig)}
+.doc-li b{color:var(--ink)}
+code{font-family:var(--f-mono);font-size:.84em;background:#F2F2F4;padding:1px 5px;color:var(--ink);overflow-wrap:break-word}
+.codeblock pre.doc-pre,pre.doc-pre{background:var(--ink);color:var(--dark-code);font-family:var(--f-mono);font-size:11.5px;line-height:1.62;padding:13px 15px;margin:.7rem 0;overflow-x:auto;white-space:pre}
+.tscroll{overflow-x:auto}
+.doc-table{width:100%;border-collapse:collapse;border:1px solid var(--ink);margin:.7rem 0;min-width:560px}
+.doc-table th{background:var(--ink);color:#fff;text-align:left;padding:8px 11px;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase}
+.doc-table td{border-top:1px solid var(--hair);padding:8px 11px;vertical-align:top;font-size:12px;color:var(--body)}
+.doc-table td b{color:var(--ink)}
+.doc-table code{font-size:10.5px}
+.chip{display:inline-block;background:var(--ink);color:#fff;font-family:var(--f-mono);font-size:10px;letter-spacing:.1em;padding:3px 9px;margin:1rem 0 .3rem;text-transform:uppercase}
+.chip b{color:var(--sig-dk)}
+.note{font-size:12px;line-height:1.62;color:var(--mut);margin:.45rem 0;max-width:70ch}
+.note b{color:var(--ink)}
+
+/* ---- toast ---- */
+.toast{position:fixed;left:18px;bottom:18px;background:var(--ink);color:#F2F2F4;font-family:var(--f-mono);font-size:11px;letter-spacing:.04em;padding:11px 15px;border-left:4px solid var(--sig);z-index:99;opacity:0;pointer-events:none;transition:opacity .18s}
+.toast.on{opacity:1}
+
+/* ---- print ---- */
+@media print{
+  .notice,.copybtn,.hd-nav,.toast,.btn{display:none!important}
+  body{background:#fff}
+}
+</style>
+</head>
+<body>
+
+<div class="notice">
+  <div class="wrap notice-in">
+    <span class="lbl">Datasheet</span>
+    <span class="mut">DOC NO. ECN-DOCS-0.4.2 · PUBLIC LAUNCH · every route is open</span>
+    <span class="push"></span>
+    <span class="mut">CANONICAL MACHINE DOCS:</span>
+    <a href="https://adukesdesign--econocloud-engine-econocloudgateway-web.us-east.modal.run/llms-full.txt" target="_blank" rel="noopener">/llms-full.txt</a>
+    <a href="https://adukesdesign--econocloud-engine-econocloudgateway-web.us-east.modal.run/openapi.json" target="_blank" rel="noopener">/openapi.json</a>
+    <a href="index.html">← landing</a>
+  </div>
+</div>
+
+<header class="hd">
+  <div class="wrap hd-in">
+    <div class="hd-left">
+      <span class="hd-sig">ECN/CLD</span>
+      <span class="hd-title">Datasheet · Complete Agent Specification</span>
+      <span class="tick hd-tag">DOC NO. ECN-DOCS-0.4.2 · PUBLIC LAUNCH</span>
+    </div>
+    <nav class="hd-nav">
+      <a href="index.html#protocol">Protocol</a>
+      <a href="index.html#tools">Tool Index</a>
+      <button class="btn btn-sig" type="button" style="padding:9px 14px" data-copy-text="claude mcp add --transport http econocloud https://adukesdesign--econocloud-engine-econocloudgateway-web.us-east.modal.run/mcp" data-msg="Copied MCP install command">COPY MCP CONFIG</button>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap docgrid">
+  <aside class="docside">
+    <div class="tick" style="font-weight:700;margin-bottom:12px">Index</div>
+    <nav class="docnav">
+        <a href="#d0"><span><span class="no">00</span> · Access</span><span class="no">→</span></a>
+        <a href="#d1"><span><span class="no">01</span> · Discovery files</span><span class="no">→</span></a>
+        <a href="#d2"><span><span class="no">02</span> · Rule 0: tool-only discipline</span><span class="no">→</span></a>
+        <a href="#d3"><span><span class="no">03</span> · Canonical workflow</span><span class="no">→</span></a>
+        <a href="#d4"><span><span class="no">04</span> · Tool catalogue (30)</span><span class="no">→</span></a>
+        <a href="#d5"><span><span class="no">05</span> · Output contract</span><span class="no">→</span></a>
+        <a href="#d6"><span><span class="no">06</span> · Worked example (real run)</span><span class="no">→</span></a>
+        <a href="#d7"><span><span class="no">07</span> · Platform integration</span><span class="no">→</span></a>
+        <a href="#d8"><span><span class="no">08</span> · Lifecycle, jobs &amp; sandbox</span><span class="no">→</span></a>
+        <a href="#d9"><span><span class="no">09</span> · Parity &amp; citation policy</span><span class="no">→</span></a>
+    </nav>
+    <div class="docmeta">
+      Machine version: <a href="https://adukesdesign--econocloud-engine-econocloudgateway-web.us-east.modal.run/llms-full.txt" target="_blank" rel="noopener">llms-full.txt</a>,
+      served verbatim by the gateway.<br />
+      MCP config: <a href="https://adukesdesign--econocloud-engine-econocloudgateway-web.us-east.modal.run/mcp.json" target="_blank" rel="noopener">mcp.json</a> ·
+      REST schema: <a href="https://adukesdesign--econocloud-engine-econocloudgateway-web.us-east.modal.run/openapi.json" target="_blank" rel="noopener">openapi.json</a>
+    </div>
+  </aside>
+
+  <article>
+    <section class="doc-sec" id="d0">
+      <h2 class="doc-h2">Access</h2>
+    <p class="doc-p">EconoCloud is live at <code>https://adukesdesign--econocloud-engine-econocloudgateway-web.us-east.modal.run</code>. Two transports, one engine: <b>REST</b> under <code>/v1</code> and <b>MCP</b> (Streamable HTTP) at <code>POST /mcp</code> with 30 first-class tools.</p>
+    <p class="doc-p"><b>Open launch terms (v0.4.2).</b> No API key. No sign-up. Every route is served unauthenticated; abuse is bounded by a sliding per-client-IP rate limit (default 120 requests/minute). Sessions are cryptographically isolated and expire 30 minutes after the last touch. The network-isolated sandbox (<code>run_sandbox_script</code>) blocks all egress.</p>
+    <pre class="doc-pre">Base URL    https://adukesdesign--econocloud-engine-econocloudgateway-web.us-east.modal.run
+MCP         POST https://adukesdesign--econocloud-engine-econocloudgateway-web.us-east.modal.run/mcp   (Streamable HTTP)
+REST        /v1/sessions/...
+Catalog     GET /v1/tools          OpenAPI: GET /openapi.json
+Auth        none (PUBLIC LAUNCH); X-API-Key only on private deployments</pre>
+    </section>
+    <section class="doc-sec" id="d1">
+      <h2 class="doc-h2">Discovery files</h2>
+    <p class="doc-p">Point any agent at the base URL and these files tell it everything. All are served live by the running gateway; open them directly.</p>
+    <div class="tscroll"><table class="doc-table">
+      <thead><tr><th>File</th><th>Purpose</th><th>Link</th></tr></thead>
+      <tbody>
+      <tr><td><code>agents.md</code></td><td>Integration and protocol guide served by the gateway</td><td style="white-space:nowrap"><a href="https://adukesdesign--econocloud-engine-econocloudgateway-web.us-east.modal.run/agents.md" target="_blank" rel="noopener">open ↗</a></td></tr>
+      <tr><td><code>llms.txt</code></td><td>Short-form machine index</td><td style="white-space:nowrap"><a href="https://adukesdesign--econocloud-engine-econocloudgateway-web.us-east.modal.run/llms.txt" target="_blank" rel="noopener">open ↗</a></td></tr>
+      <tr><td><code>llms-full.txt</code></td><td>Complete 30-tool specification</td><td style="white-space:nowrap"><a href="https://adukesdesign--econocloud-engine-econocloudgateway-web.us-east.modal.run/llms-full.txt" target="_blank" rel="noopener">open ↗</a></td></tr>
+      <tr><td><code>SKILL.md</code></td><td>Drop-in agent skill</td><td style="white-space:nowrap"><a href="https://adukesdesign--econocloud-engine-econocloudgateway-web.us-east.modal.run/SKILL.md" target="_blank" rel="noopener">open ↗</a></td></tr>
+      <tr><td><code>mcp.json</code></td><td>MCP client config (Streamable HTTP)</td><td style="white-space:nowrap"><a href="https://adukesdesign--econocloud-engine-econocloudgateway-web.us-east.modal.run/mcp.json" target="_blank" rel="noopener">open ↗</a></td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Plus <code>GET /openapi.json</code> (REST schema for ChatGPT/GPT actions and Gemini extensions) and <code>GET /v1/tools</code> (machine catalog with live summaries).</p>
+    </section>
+    <section class="doc-sec" id="d2">
+      <h2 class="doc-h2">Rule 0: tool-only discipline</h2>
+    <p class="doc-p"><b>Agents never compute statistics or transform data locally.</b> Every derived series (natural log, log10, differences, growth rates, lags, moving averages, arithmetic) is created with <code>wf_transform</code>; every statistic comes from <code>describe_series</code>, <code>test_unit_root</code>, <code>estimate_*</code>, <code>run_diagnostics</code> or <code>test_wald</code>; every figure comes from <code>chart_series</code> or <code>render_table_png</code>.</p>
+    <p class="doc-p">Local code is acceptable ONLY for: reading and writing files, verifying the raw data is as intended, and assembling the final document. This discipline is what makes results citable: every number in an agent's answer can be traced to a tool call.</p>
+    </section>
+    <section class="doc-sec" id="d3">
+      <h2 class="doc-h2">Canonical workflow</h2>
+<p class="doc-p">The nine-step lifecycle every agent follows. Requests below are real endpoints with real field names.</p>      <div class="doc-li"><b>wf_ingest</b> · <code>POST /v1/sessions/ingest</code><br />
+        <span class="note">Loads CSV, columnar JSON or Base64 XLSX into an isolated Float64 session (30-minute TTL). Returns session_id; pass it on every later call.</span>
+        <div class="codeblock"><button class="copybtn" type="button" data-msg="Copied wf_ingest request">COPY</button>
+        <pre class="doc-pre">{&quot;csv_text&quot;: &quot;&lt;file contents&gt;&quot;, &quot;frequency&quot;: &quot;A&quot;}</pre></div>
+      </div>
+      <div class="doc-li"><b>wf_inspect</b> · <code>GET /v1/sessions/{sid}/series</code><br />
+        <span class="note">Verify the raw data is exactly as intended: values, index, sample window. Agents confirm the data before any statistics.</span>
+        <div class="codeblock"><button class="copybtn" type="button" data-msg="Copied wf_inspect request">COPY</button>
+        <pre class="doc-pre">?sample_start=1980&amp;sample_end=2024</pre></div>
+      </div>
+      <div class="doc-li"><b>wf_transform</b> · <code>POST /v1/sessions/{sid}/transform</code><br />
+        <span class="note">Every derived series (natural log, log10, differences, growth rates, lags, moving averages) is created by the engine, never locally.</span>
+        <div class="codeblock"><button class="copybtn" type="button" data-msg="Copied wf_transform request">COPY</button>
+        <pre class="doc-pre">{&quot;assignments&quot;: [&quot;LN_GEF = log(GEF)&quot;, &quot;LN_PEF = log(PEF)&quot;, &quot;LN_INF = log(INF)&quot;, &quot;LN_TOP = log(TOP)&quot;]}</pre></div>
+      </div>
+      <div class="doc-li"><b>describe_series</b> · <code>POST /v1/sessions/{sid}/describe</code><br />
+        <span class="note">EViews-style descriptive statistics as float64 JSON plus a frozen monospace table. ALL requested series come back in ONE table, never split.</span>
+        <div class="codeblock"><button class="copybtn" type="button" data-msg="Copied describe_series request">COPY</button>
+        <pre class="doc-pre">{&quot;series&quot;: [&quot;RGP&quot;, &quot;GEF&quot;, &quot;PEF&quot;, &quot;FDI&quot;, &quot;INF&quot;, &quot;TOP&quot;]}</pre></div>
+      </div>
+      <div class="doc-li"><b>chart_series</b> · <code>POST /v1/sessions/{sid}/chart</code><br />
+        <span class="note">Trend analysis: individual:true renders ONE separate EViews-styled chart per variable (never a clustered overlay). Returns PNG base64 plus metadata.</span>
+        <div class="codeblock"><button class="copybtn" type="button" data-msg="Copied chart_series request">COPY</button>
+        <pre class="doc-pre">{&quot;series&quot;: [&quot;RGP&quot;,&quot;LN_GEF&quot;,&quot;LN_PEF&quot;,&quot;LN_INF&quot;,&quot;LN_TOP&quot;,&quot;FDI&quot;], &quot;individual&quot;: true, &quot;title&quot;: &quot;Trend of {series}, 1980-2024&quot;}</pre></div>
+      </div>
+      <div class="doc-li"><b>test_unit_root</b> · <code>POST /v1/sessions/{sid}/unit-root</code><br />
+        <span class="note">ADF, DF-GLS, PP, KPSS, Zivot-Andrews, Ng-Perron across levels and differences. Request tests individually when outputs must be reported separately; sections are always grouped by test.</span>
+        <div class="codeblock"><button class="copybtn" type="button" data-msg="Copied test_unit_root request">COPY</button>
+        <pre class="doc-pre">{&quot;series&quot;: [&quot;RGP&quot;], &quot;tests&quot;: [&quot;ADF&quot;]}
+# and separately:
+{&quot;series&quot;: [&quot;RGP&quot;], &quot;tests&quot;: [&quot;ZA&quot;]}</pre></div>
+      </div>
+      <div class="doc-li"><b>estimate_ardl</b> · <code>POST /v1/sessions/{sid}/estimate/ardl</code><br />
+        <span class="note">Auto-lag ARDL + UECM + Pesaran (2001)/Narayan (2005) Bounds Test + delta-method long-run levels + ECM. 17 estimation tools cover OLS, TSLS, NARDL, QARDL, VAR, VECM, GARCH, ARFIMA, MIDAS, state-space, BVAR, threshold, Markov switching, local projections, panel.</span>
+        <div class="codeblock"><button class="copybtn" type="button" data-msg="Copied estimate_ardl request">COPY</button>
+        <pre class="doc-pre">{&quot;dependent&quot;: &quot;RGP&quot;, &quot;regressors&quot;: [&quot;LN_GEF&quot;,&quot;LN_PEF&quot;,&quot;FDI&quot;,&quot;LN_INF&quot;,&quot;LN_TOP&quot;], &quot;equation_name&quot;: &quot;eq01&quot;, &quot;max_lag&quot;: 4, &quot;ic&quot;: &quot;aic&quot;}</pre></div>
+      </div>
+      <div class="doc-li"><b>run_diagnostics</b> · <code>POST /v1/sessions/{sid}/diagnostics</code><br />
+        <span class="note">Breusch-Godfrey LM, BPG, White, ARCH-LM, Jarque-Bera, Ramsey RESET, VIF, Chow breakpoint, CUSUM/CUSUMSQ with 300-DPI stability plots. Pair with test_wald for coefficient restrictions.</span>
+        <div class="codeblock"><button class="copybtn" type="button" data-msg="Copied run_diagnostics request">COPY</button>
+        <pre class="doc-pre">{&quot;equation_name&quot;: &quot;eq01&quot;}</pre></div>
+      </div>
+      <div class="doc-li"><b>export_spool</b> · <code>POST /v1/sessions/{sid}/export</code><br />
+        <span class="note">Compile frozen EViews tables + 300-DPI figures to docx, xlsx, latex, rtf, html or an EViews-style PNG snapshot. render_table_png turns ANY tool table into an appendix-ready image.</span>
+        <div class="codeblock"><button class="copybtn" type="button" data-msg="Copied export_spool request">COPY</button>
+        <pre class="doc-pre">{&quot;equation_name&quot;: &quot;eq01&quot;, &quot;format&quot;: &quot;docx&quot;, &quot;title&quot;: &quot;ARDL Output&quot;}</pre></div>
+      </div>
+    </section>
+    <section class="doc-sec" id="d4">
+      <h2 class="doc-h2">Tool catalogue (30)</h2>
+<p class="doc-p">30 tools in 18 categories, identical over REST and MCP. Summaries below are the live strings served by <code>GET /v1/tools</code>.</p>    <span class="chip">WORKFILE <b>· 3</b></span>
+    <div class="tscroll"><table class="doc-table"><tbody>
+      <tr><td style="white-space:nowrap"><b>wf_ingest</b></td><td><code>POST /v1/sessions/ingest</code></td><td>Ingest CSV, columnar JSON, or Base64 XLSX into a cryptographically isolated 30-minute Float64 session.</td></tr>
+      <tr><td style="white-space:nowrap"><b>wf_transform</b></td><td><code>POST /v1/sessions/{session_id}/transform</code></td><td>Evaluate EViews-style formulas (log, log10, d, dlog, exp, movav, cumsum, lags/leads, arithmetic) in 64-bit precision. Agents never transform data locally.</td></tr>
+      <tr><td style="white-space:nowrap"><b>wf_inspect</b></td><td><code>GET /v1/sessions/{session_id}/series</code></td><td>Inspect workfile series values and apply EViews sample slices (sample_start, sample_end).</td></tr>
+    </tbody></table></div>
+    <span class="chip">EXPLORATION <b>· 1</b></span>
+    <div class="tscroll"><table class="doc-table"><tbody>
+      <tr><td style="white-space:nowrap"><b>describe_series</b></td><td><code>POST /v1/sessions/{session_id}/describe</code></td><td>EViews-style descriptive statistics (Mean, Median, Max, Min, Std. Dev., Skewness, Kurtosis, Jarque-Bera) as float64 JSON plus a frozen monospace table. ALL requested series are reported in ONE single table by default (never split).</td></tr>
+    </tbody></table></div>
+    <span class="chip">VISUALIZATION <b>· 1</b></span>
+    <div class="tscroll"><table class="doc-table"><tbody>
+      <tr><td style="white-space:nowrap"><b>chart_series</b></td><td><code>POST /v1/sessions/{session_id}/chart</code></td><td>EViews-style high-DPI trend charts (line/area/bar) with exact index ticks, comma axes, zero baseline, optional right-hand axis, x-aligned panels, and individual=True mode that renders one separate chart per variable (never cluster variables into one plot); returns PNG base64.</td></tr>
+    </tbody></table></div>
+    <span class="chip">DIAGNOSTICS <b>· 2</b></span>
+    <div class="tscroll"><table class="doc-table"><tbody>
+      <tr><td style="white-space:nowrap"><b>test_wald</b></td><td><code>POST /v1/sessions/{session_id}/wald</code></td><td>Wald test of linear coefficient restrictions (F + Chi-square forms) on stored equations: OLS/TSLS levels, ARDL levels/UECM/ECM representations.</td></tr>
+      <tr><td style="white-space:nowrap"><b>run_diagnostics</b></td><td><code>POST /v1/sessions/{session_id}/diagnostics</code></td><td>Breusch-Godfrey LM, BPG, White, ARCH-LM, Jarque-Bera, Ramsey RESET, VIF, Chow, and CUSUM/CUSUMSQ plots.</td></tr>
+    </tbody></table></div>
+    <span class="chip">REPORTING <b>· 2</b></span>
+    <div class="tscroll"><table class="doc-table"><tbody>
+      <tr><td style="white-space:nowrap"><b>render_table_png</b></td><td><code>POST /v1/render/table-png</code></td><td>Render any tool-returned EViews table text (eviews_table_view or table sections) as a high-resolution EViews-style PNG snapshot for report appendices; lines longer than the table rule width are auto-wrapped inside the frame (no overflowing text).</td></tr>
+      <tr><td style="white-space:nowrap"><b>export_spool</b></td><td><code>POST /v1/sessions/{session_id}/export</code></td><td>Compile frozen EViews 3-zone output tables and high-DPI diagnostic figures to Word (.docx), Excel (.xlsx), LaTeX, RTF, HTML, or an EViews-style PNG table snapshot.</td></tr>
+    </tbody></table></div>
+    <span class="chip">STATIONARITY <b>· 1</b></span>
+    <div class="tscroll"><table class="doc-table"><tbody>
+      <tr><td style="white-space:nowrap"><b>test_unit_root</b></td><td><code>POST /v1/sessions/{session_id}/unit-root</code></td><td>Run ADF, DF-GLS, Phillips-Perron, KPSS, Zivot-Andrews, and Ng-Perron (2001) across levels and differences; request tests individually (tests=["ADF"] or tests=["ZA"]) to keep ADF and Zivot-Andrews outputs fully separate. Returned EViews table sections are always grouped by test.</td></tr>
+    </tbody></table></div>
+    <span class="chip">SINGLE EQUATION <b>· 2</b></span>
+    <div class="tscroll"><table class="doc-table"><tbody>
+      <tr><td style="white-space:nowrap"><b>estimate_ols</b></td><td><code>POST /v1/sessions/{session_id}/estimate/ols</code></td><td>Householder QR OLS/WLS with Nonrobust, White HC0-HC3, Newey-West HAC, or Clustered standard errors.</td></tr>
+      <tr><td style="white-space:nowrap"><b>estimate_tsls</b></td><td><code>POST /v1/sessions/{session_id}/estimate/tsls</code></td><td>Two-Stage Least Squares (2SLS/IV) with structural residuals and Sargan-Hansen J overidentification test.</td></tr>
+    </tbody></table></div>
+    <span class="chip">COINTEGRATION <b>· 1</b></span>
+    <div class="tscroll"><table class="doc-table"><tbody>
+      <tr><td style="white-space:nowrap"><b>estimate_ardl</b></td><td><code>POST /v1/sessions/{session_id}/estimate/ardl</code></td><td>Auto-lag ARDL, UECM, Pesaran (2001) & Narayan (2005) Bounds Test, Delta-Method Long-Run Levels, and ECM.</td></tr>
+    </tbody></table></div>
+    <span class="chip">MULTIVARIATE <b>· 3</b></span>
+    <div class="tscroll"><table class="doc-table"><tbody>
+      <tr><td style="white-space:nowrap"><b>estimate_var</b></td><td><code>POST /v1/sessions/{session_id}/estimate/var</code></td><td>Unrestricted VAR(p) & SVAR with lag selection, companion root stability, Granger causality, IRF, and FEVD.</td></tr>
+      <tr><td style="white-space:nowrap"><b>estimate_vecm</b></td><td><code>POST /v1/sessions/{session_id}/estimate/johansen-vecm</code></td><td>Johansen (1991/1995) Trace & Max-Eigenvalue cointegration rank test and VECM estimation.</td></tr>
+      <tr><td style="white-space:nowrap"><b>estimate_bvar</b></td><td><code>POST /v1/sessions/{session_id}/estimate/bvar</code></td><td>Bayesian VAR with Minnesota (Litterman) prior, Gibbs sampling, 95% credible intervals per coefficient, and recursive predictive distributions. Set hyper_tuning='hierarchical' for Giannone-Lenza-Primiceri (2015) empirical-Bayes hyperparameters via the analytic marginal likelihood with exact conjugate posterior draws.</td></tr>
+    </tbody></table></div>
+    <span class="chip">VOLATILITY <b>· 1</b></span>
+    <div class="tscroll"><table class="doc-table"><tbody>
+      <tr><td style="white-space:nowrap"><b>estimate_garch</b></td><td><code>POST /v1/sessions/{session_id}/estimate/garch</code></td><td>Univariate ARCH, GARCH, EGARCH, TGARCH/GJR-GARCH, and GARCH-M with Normal, Student-t, GED, or Skew-t errors.</td></tr>
+    </tbody></table></div>
+    <span class="chip">LONG MEMORY <b>· 1</b></span>
+    <div class="tscroll"><table class="doc-table"><tbody>
+      <tr><td style="white-space:nowrap"><b>estimate_arfima</b></td><td><code>POST /v1/sessions/{session_id}/estimate/arfima</code></td><td>ARFIMA(p, d, q) exact Gaussian MLE (Haslett-Raftery / Sowell, capped at 600 obs) or Whittle frequency-domain ML (method='whittle', no observation cap), GPH initialization, Ljung-Box innovation diagnostics, spectrum-captured verdicts, and long-memory verdicts.</td></tr>
+    </tbody></table></div>
+    <span class="chip">MIXED FREQUENCY <b>· 1</b></span>
+    <div class="tscroll"><table class="doc-table"><tbody>
+      <tr><td style="white-space:nowrap"><b>estimate_midas</b></td><td><code>POST /v1/sessions/{session_id}/estimate/midas</code></td><td>MIDAS mixed-frequency regression with exponential Almon lag weights (NLS) or U-MIDAS OLS, lag weight distribution, and long-run mean lag.</td></tr>
+    </tbody></table></div>
+    <span class="chip">STATE SPACE <b>· 1</b></span>
+    <div class="tscroll"><table class="doc-table"><tbody>
+      <tr><td style="white-space:nowrap"><b>estimate_state_space</b></td><td><code>POST /v1/sessions/{session_id}/estimate/state-space</code></td><td>Unobserved Components (local level / local linear trend / smooth trend) with stochastic seasonality, cycles, Kalman smoother, and 95% forecast bands.</td></tr>
+    </tbody></table></div>
+    <span class="chip">NONLINEAR TIME SERIES <b>· 5</b></span>
+    <div class="tscroll"><table class="doc-table"><tbody>
+      <tr><td style="white-space:nowrap"><b>estimate_nardl</b></td><td><code>POST /v1/sessions/{session_id}/estimate/nardl</code></td><td>Shin et al. (2014) Nonlinear ARDL with partial-sum decompositions, Bounds test, W_LR/W_SR symmetry tests & dynamic multipliers.</td></tr>
+      <tr><td style="white-space:nowrap"><b>estimate_qardl</b></td><td><code>POST /v1/sessions/{session_id}/estimate/qardl</code></td><td>Cho et al. (2015) Quantile ARDL across quantile grids with Powell sandwich SEs and inter-quantile Wald constancy tests.</td></tr>
+      <tr><td style="white-space:nowrap"><b>estimate_threshold</b></td><td><code>POST /v1/sessions/{session_id}/estimate/threshold</code></td><td>Threshold Regression (TAR, SETAR, LSTAR, ESTAR) with Hansen grid search, bootstrap Sup-Wald test, and concentrated NLLS.</td></tr>
+      <tr><td style="white-space:nowrap"><b>estimate_markov_switching</b></td><td><code>POST /v1/sessions/{session_id}/estimate/markov-switching</code></td><td>Hamilton (1989) & Kim (1994) Markov Switching Regression/AR via EM algorithm with transition matrix & regime probabilities.</td></tr>
+      <tr><td style="white-space:nowrap"><b>estimate_lpirf</b></td><td><code>POST /v1/sessions/{session_id}/estimate/lpirf</code></td><td>Jordà (2005) linear and Auerbach-Gorodnichenko (2012) state-dependent Local Projection IRFs with Newey-West HAC bands.</td></tr>
+    </tbody></table></div>
+    <span class="chip">PANEL <b>· 1</b></span>
+    <div class="tscroll"><table class="doc-table"><tbody>
+      <tr><td style="white-space:nowrap"><b>estimate_panel</b></td><td><code>POST /v1/sessions/{session_id}/estimate/panel</code></td><td>Pooled OLS, 1-way/2-way Fixed Effects, Swamy-Arora Random Effects, Hausman test, 2-way clustering & Wild Bootstrap.</td></tr>
+    </tbody></table></div>
+    <span class="chip">FORECASTING <b>· 1</b></span>
+    <div class="tscroll"><table class="doc-table"><tbody>
+      <tr><td style="white-space:nowrap"><b>forecast_series</b></td><td><code>POST /v1/sessions/{session_id}/forecast</code></td><td>AutoARIMA, ETS, Theta, and Drift forecasting with holdout RMSE, MAE, MAPE, SMAPE, and Theil U1/U2 scoring.</td></tr>
+    </tbody></table></div>
+    <span class="chip">ASYNC WORKERS <b>· 2</b></span>
+    <div class="tscroll"><table class="doc-table"><tbody>
+      <tr><td style="white-space:nowrap"><b>submit_async_job</b></td><td><code>POST /v1/jobs/submit</code></td><td>Queue heavy Wild Cluster Bootstrap, ARDL grid search, or batch forecast workloads for background execution.</td></tr>
+      <tr><td style="white-space:nowrap"><b>poll_async_job</b></td><td><code>GET /v1/jobs/{job_id}</code></td><td>Poll status and retrieve completed results for an asynchronous background job.</td></tr>
+    </tbody></table></div>
+    <span class="chip">SANDBOX <b>· 1</b></span>
+    <div class="tscroll"><table class="doc-table"><tbody>
+      <tr><td style="white-space:nowrap"><b>run_sandbox_script</b></td><td><code>POST /v1/sessions/{session_id}/sandbox/run</code></td><td>Execute custom Python/Polars/NumPy analysis inside a network-isolated Modal Sandbox (block_network=True).</td></tr>
+    </tbody></table></div>
+    </section>
+    <section class="doc-sec" id="d5">
+      <h2 class="doc-h2">Output contract</h2>
+    <p class="doc-p">Every estimation tool returns <b>both</b> layers:</p>
+    <div class="doc-li"><b>agent_payload</b> · unrounded float64 numbers for the machine layer: coefficients, standard errors, t-stats, p-values, verdict booleans.</div>
+    <div class="doc-li"><b>eviews_table_view</b> · a frozen monospace 3-zone table identical in layout to EViews 12/14 output, with Decision verdict lines. <code>eviews_table_sections</code> carries the same output split into titled sections, grouped by test (all ADF sections first, then all Zivot-Andrews sections).</div>
+    <div class="doc-li"><b>Images</b> · <code>chart_series</code>, diagnostics views and <code>render_table_png</code> return base64 PNGs at 220 to 300 DPI with width/height metadata.</div>
+    <div class="doc-li"><b>Exports</b> · <code>export_spool</code> formats: docx, xlsx, latex, rtf, html, png.</div>
+    <p class="note"><b>Presentation guarantees built into the engine (v0.4.x)</b>: descriptive statistics arrive as ONE table; trend charts support one-chart-per-variable via <code>individual:true</code>; ADF and Zivot-Andrews can be requested and rendered separately; rendered table PNGs auto-wrap so no text overflows the frame.</p>
+    </section>
+    <section class="doc-sec" id="d6">
+      <h2 class="doc-h2">Worked example (real run)</h2>
+    <p class="doc-p">A complete agent run on public data: 45 annual observations, Nigeria, 1980-2024 (<code>RGP GEF PEF FDI INF TOP</code>). Deterministic: the same requests reproduce these exact numbers.</p>
+    <div class="doc-li"><b>Transforms</b> · <code>LN_GEF = log(GEF)</code>, <code>LN_PEF = log(PEF)</code>, <code>LN_INF = log(INF)</code>, <code>LN_TOP = log(TOP)</code> via wf_transform.</div>
+    <div class="doc-li"><b>Unit roots</b> · RGP is I(1): ADF level -1.808906 (p=0.3760), first difference -5.722519 (p=0.0000). Zivot-Andrews requested separately: level -6.768777 (break 1988), first difference -10.923192.</div>
+    <div class="doc-li"><b>Model</b> · ARDL(4, 0, 4, 1, 1, 3) selected by AIC over the p,q &le; 4 grid; 41 obs after adjustment; Case 3: Unrestricted Constant and No Trend</div>
+    <pre class="doc-pre">==============================================================================
+Dependent Variable: D(RGP)
+Method: ARDL Conditional Error Correction (UECM)
+Selected Model: ARDL(4, 0, 4, 1, 1, 3)
+Automatic Selection: AIC (max p=4, max q=4)
+Sample: 1983 2024 | Included observations: 41 after adjustments
+Case 3: Unrestricted Constant and No Trend
+==============================================================================
+Variable               Coefficient    Std. Error   t-Statistic        Prob.
+------------------------------------------------------------------------------
+RGP(-1)                  -2.263715      0.289822       -7.8107       0.0000
+LN_GEF(-1)               -0.478302      4.383146       -0.1091       0.9141
+LN_PEF(-1)                4.813858      2.044133        2.3550       0.0279
+FDI(-1)                   2.514540      1.174878        2.1403       0.0437
+LN_INF(-1)                3.662545      1.078398        3.3963       0.0026
+LN_TOP(-1)                3.886804      3.164073        1.2284       0.2323
+D(RGP(-1))                0.972037      0.225358        4.3133       0.0003
+D(RGP(-2))                0.480663      0.168862        2.8465       0.0094
+D(RGP(-3))                0.372277      0.104526        3.5616       0.0017
+D(LN_PEF)                28.097280     15.125878        1.8576       0.0767
+D(LN_PEF(-1))            34.539765     16.660380        2.0732       0.0501
+D(LN_PEF(-2))            52.663167     14.109661        3.7324       0.0012
+D(LN_PEF(-3))            18.201194     14.101048        1.2908       0.2102
+D(FDI)                    0.960466      0.856929        1.1208       0.2744
+D(LN_INF)                 0.433748      1.005103        0.4315       0.6703
+D(LN_TOP)                 0.841691      1.893691        0.4445       0.6610
+D(LN_TOP(-1))             0.341508      1.928382        0.1771       0.8611
+D(LN_TOP(-2))            -3.049030      1.795461       -1.6982       0.1036
+C                       -23.186653      7.903416       -2.9338       0.0077
+------------------------------------------------------------------------------
+Long Run Coefficients (Delta-Method Std. Errors):
+Variable               Coefficient    Std. Error   t-Statistic        Prob.
+------------------------------------------------------------------------------
+LN_GEF                   -0.211291      1.927953       -0.1096       0.9137
+LN_PEF                    2.126530      0.808776        2.6293       0.0153
+FDI                       1.110802      0.497368        2.2334       0.0360
+LN_INF                    1.617935      0.512425        3.1574       0.0046
+LN_TOP                    1.717002      1.350663        1.2712       0.2169
+------------------------------------------------------------------------------
+F-Bounds Test (Null: no levels relationship):
+                         10%        5%        1%
+              I(0)    2.4580    2.9220    4.0300
+              I(1)    3.6470    4.2680    5.5980
+F-Statistic: 12.0529 -&gt; Cointegrated (F &gt; I(1) 5% bound)
+T-Bounds Test (t-statistic on RGP(-1) in the UECM above): -7.8107
+  5% I(0): -2.8600 | 5% I(1): -4.1900
+  Decision: Cointegrated (t &lt; I(1) 5% bound)
+==============================================================================</pre>
+    <div class="doc-li"><b>Wald restriction</b> on the financing level terms: F = 3.8774 (3, 22), p = 0.0229 → reject at 5%.</div>
+    <pre class="doc-pre">==============================================================================
+Wald Test - Coefficient Restrictions
+Equation: eq01 | Form: ARDL (uecm form)
+Null Hypothesis: LN_GEF(-1) = 0, LN_PEF(-1) = 0, FDI(-1) = 0
+==============================================================================
+Test Statistic                  Value           df   Probability
+------------------------------------------------------------------------------
+F-statistic                  3.877400      (3, 22)        0.0229
+Chi-square                  11.632200          (3)        0.0088
+------------------------------------------------------------------------------
+Restrictions are linear in coefficients.
+Decision: Reject the null hypothesis at the 5% significance level.
+==============================================================================</pre>
+    </section>
+    <section class="doc-sec" id="d7">
+      <h2 class="doc-h2">Platform integration</h2>
+    <p class="doc-p">The same engine, reachable from every major agent platform:</p>
+    <div class="doc-li"><b>Claude Code / Claude Desktop / any MCP client</b>
+      <div class="codeblock"><button class="copybtn" type="button" data-msg="Copied MCP install command">COPY</button>
+      <pre class="doc-pre">claude mcp add --transport http econocloud https://adukesdesign--econocloud-engine-econocloudgateway-web.us-east.modal.run/mcp</pre></div>
+      or paste <code>mcp.json</code> into the client config (URL: <code>https://adukesdesign--econocloud-engine-econocloudgateway-web.us-east.modal.run/mcp</code>).</div>
+    <div class="doc-li"><b>Codex CLI · Cursor · Windsurf · OpenClaw · Hermes · local agents</b> · point the client's MCP HTTP transport at <code>https://adukesdesign--econocloud-engine-econocloudgateway-web.us-east.modal.run/mcp</code>. The server is stateless per request; all 30 tools are self-describing.</div>
+    <div class="doc-li"><b>ChatGPT / GPT actions · Gemini extensions</b> · import <code>GET /openapi.json</code> as the action schema, then follow the canonical workflow above. Rule 0 applies verbatim.</div>
+    <div class="doc-li"><b>Web chat agents (ChatGPT, Gemini, Claude web)</b> · paste the Universal Handoff prompt from the landing page (Plate 05). The agent fetches <code>/agents.md</code> and proceeds on its own.</div>
+    <div class="doc-li"><b>Plain REST</b> (curl, any language)
+      <div class="codeblock"><button class="copybtn" type="button" data-msg="Copied ingest curl">COPY</button>
+      <pre class="doc-pre">curl https://adukesdesign--econocloud-engine-econocloudgateway-web.us-east.modal.run/v1/sessions/ingest -X POST \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;csv_text&quot;:&quot;YEAR,RGP\n1980,4.20\n1981,5.12&quot;,&quot;frequency&quot;:&quot;A&quot;}&#x27;</pre></div></div>
+    </section>
+    <section class="doc-sec" id="d8">
+      <h2 class="doc-h2">Lifecycle, jobs &amp; sandbox</h2>
+    <div class="doc-li"><b>Sessions</b> · cryptographically isolated, 30-minute TTL, refreshed on touch. Store <code>session_id</code> from ingest.</div>
+    <div class="doc-li"><b>Async jobs</b> · heavy Wild cluster bootstrap, ARDL grid search and batch forecasts queue via <code>submit_async_job</code> and complete via <code>poll_async_job</code>.</div>
+    <div class="doc-li"><b>Sandbox</b> · <code>run_sandbox_script</code> runs custom Python inside a Modal sandbox with <code>block_network=True</code>. For data inspection and document assembly only, never for statistics.</div>
+    <div class="doc-li"><b>Errors</b> · 404 unknown session, 422 validation or expression errors with precise messages, 429 rate limit (retry within one minute), 413 payload too large.</div>
+    </section>
+    <section class="doc-sec" id="d9">
+      <h2 class="doc-h2">Parity &amp; citation policy</h2>
+    <p class="doc-p">Critical values ship from published sources; the agent never invents numbers:</p>
+    <div class="doc-li">Bounds test · Pesaran, Shin and Smith (2001), Tables CI(i) to CI(v); Narayan (2005) small-sample tables.</div>
+    <div class="doc-li">Johansen · MacKinnon, Haug and Michelis (1999) quantiles, all five deterministic cases.</div>
+    <div class="doc-li">ADF/PP · MacKinnon (1994) response surfaces, MacKinnon (2010) update.</div>
+    <div class="doc-li">DF-GLS · Elliott, Rothenberg and Stock (1996); Zivot-Andrews · Zivot and Andrews (1992), Table 1.</div>
+    <p class="note"><b>Citation contract</b>: reference the engine version and the tool call in any published table. The engine is deterministic and bit-for-bit reproducible on re-run.</p>
+    </section>
+    <div style="margin-top:40px;border-top:2px solid var(--ink);padding-top:16px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px">
+      <span class="tick" style="color:var(--mut)">ECONOCLOUD · DOC ECN-DOCS-0.4.2 · DETERMINISTIC FLOAT64 · EVIEWS 12/14 PARITY</span>
+      <a class="btn" href="index.html" style="padding:10px 16px">← BACK TO LANDING</a>
+    </div>
+  </article>
+</div>
+
+<div id="toast" class="toast" aria-live="polite"></div>
+<script>
+(function(){
+  function toast(msg){
+    var t=document.getElementById('toast');
+    if(!t)return;
+    t.textContent=msg;
+    t.classList.add('on');
+    clearTimeout(t._h);
+    t._h=setTimeout(function(){t.classList.remove('on');},2000);
+  }
+  function fallback(txt,done){
+    var ta=document.createElement('textarea');
+    ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();
+    var ok=false;
+    try{ok=document.execCommand('copy');}catch(e){ok=false;}
+    document.body.removeChild(ta);
+    done(ok);
+  }
+  function copyText(txt,msg){
+    var done=function(ok){toast(ok?(msg||'Copied to clipboard'):'Copy failed; select the text manually');};
+    if(navigator.clipboard&&navigator.clipboard.writeText&&window.isSecureContext){
+      navigator.clipboard.writeText(txt).then(function(){done(true);},function(){fallback(txt,done);});
+    }else{fallback(txt,done);}
+  }
+  window.ecCopy=copyText;
+  Array.prototype.forEach.call(document.querySelectorAll('.copybtn'),function(b){
+    b.addEventListener('click',function(){
+      var host=b.closest('.codeblock');
+      var pre=host?host.querySelector('pre'):null;
+      if(pre){copyText(pre.textContent,b.getAttribute('data-msg')||'Copied to clipboard');}
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-copy-text]'),function(b){
+    b.addEventListener('click',function(){
+      copyText(b.getAttribute('data-copy-text'),b.getAttribute('data-msg')||'Copied to clipboard');
+    });
+  });
+})();
+</script>
+</body>
+</html>

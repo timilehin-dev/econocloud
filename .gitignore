@@ -1,0 +1,8 @@
+# Local deployment artifacts and environment files; never commit secrets.
+.vercel/
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
+node_modules/
