@@ -121,10 +121,11 @@ h1{font-family:var(--f-head);font-weight:700;font-size:clamp(2.5rem,5.6vw,4.5rem
 /* ---- shared code blocks + copy buttons (Plate 05 handoff still uses these) ---- */
 .codeblock{position:relative}
 .codeblock pre{margin:0;font-family:var(--f-mono);font-size:12px;line-height:1.7;color:var(--dark-code);white-space:pre-wrap;overflow-wrap:anywhere}
-.codeblock .cb-bar{justify-content:flex-end}
 .copybtn{font-family:var(--f-mono);font-size:10px;letter-spacing:.08em;border:1px solid #55555E;background:transparent;color:var(--dark-code);padding:4px 10px;cursor:pointer;text-transform:uppercase}
 .copybtn:hover{background:#F2F2F4;color:var(--ink);border-color:#F2F2F4}
+.codeblock .cb-bar{justify-content:flex-end}
 .cb-bar{display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:7px 9px;border-bottom:1px solid #3A3A44;background:var(--ink)}
+.doc-li .codeblock{border:1px solid var(--ink)}
 
 /* ---- numbered plates ---- */
 .sec{border-bottom:1px solid var(--ink);padding:54px 0;scroll-margin-top:12px}
@@ -289,7 +290,6 @@ code{font-family:var(--f-mono);font-size:.84em;background:#F2F2F4;padding:1px 5p
   </div>
 </section>
 
-<!-- CONNECT STRIP -->
 <!-- CONNECT BAND -->
 <section class="connect" id="connect">
   <div class="wrap connect-in">
@@ -306,7 +306,7 @@ code{font-family:var(--f-mono);font-size:.84em;background:#F2F2F4;padding:1px 5p
           <div class="tbar"><span class="tl">one command</span><button class="copybtn" type="button" data-msg="Copied MCP install command">COPY</button></div>
           <pre>claude mcp add --transport http econocloud https://adukesdesign--econocloud-engine-econocloudgateway-web.us-east.modal.run/mcp</pre>
         </div>
-        <div class="cc-foot"><span class="m"><b>30 tools</b><span class="dot">·</span>stateless</span></div>
+        <div class="cc-foot"><span class="m"><b>31 tools</b><span class="dot">·</span>stateless</span></div>
       </article>
       <article class="cc-card">
         <div class="cc-top"><span class="cc-num">02</span><span class="cc-title">GPT &amp; Gemini</span></div>
