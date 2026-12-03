@@ -101,7 +101,8 @@ h1{font-family:var(--f-head);font-weight:700;font-size:clamp(2.5rem,5.6vw,4.5rem
 .strip pre,.codeblock pre{margin:0;font-family:var(--f-mono);font-size:11.5px;line-height:1.7;color:var(--dark-code);white-space:pre;overflow-x:auto}
 .copybtn{font-family:var(--f-mono);font-size:10px;letter-spacing:.08em;border:1px solid #55555E;background:transparent;color:var(--dark-code);padding:4px 10px;cursor:pointer;text-transform:uppercase}
 .copybtn:hover{background:#F2F2F4;color:var(--ink);border-color:#F2F2F4}
-.codeblock .copybtn{position:absolute;top:8px;right:8px;z-index:2}
+.cb-bar{display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:7px 9px;border-bottom:1px solid #3A3A44;background:var(--ink)}
+.doc-li .codeblock{border:1px solid var(--ink)}
 
 /* ---- numbered plates ---- */
 .sec{border-bottom:1px solid var(--ink);padding:54px 0;scroll-margin-top:12px}
@@ -136,7 +137,7 @@ table.plate{width:100%;border-collapse:collapse;font-family:var(--f-mono);font-s
 .cat-row{padding:7px 0;border-bottom:1px solid #EFEFF1}
 .cat-row:last-child{border-bottom:0}
 .cat-row .nm{font-family:var(--f-head);font-weight:600;font-size:13.5px}
-.cat-row .ep{font-family:var(--f-mono);font-size:9.5px;color:var(--mut);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cat-row .ep{font-family:var(--f-mono);font-size:9.5px;color:var(--mut);margin-top:2px;white-space:normal;overflow-wrap:anywhere}
 
 /* ---- provenance ---- */
 .prov{display:grid;grid-template-columns:1fr;gap:32px}
@@ -205,7 +206,7 @@ code{font-family:var(--f-mono);font-size:.84em;background:#F2F2F4;padding:1px 5p
 
 /* ---- print ---- */
 @media print{
-  .notice,.copybtn,.hd-nav,.toast,.btn{display:none!important}
+  .notice,.cb-bar,.hd-nav,.toast,.btn{display:none!important}
   body{background:#fff}
 }
 </style>
@@ -297,49 +298,49 @@ Auth        none (PUBLIC LAUNCH); X-API-Key only on private deployments</pre>
       <h2 class="doc-h2">Canonical workflow</h2>
 <p class="doc-p">The nine-step lifecycle every agent follows. Requests below are real endpoints with real field names. For synthetic or simulated data, start from <code>wf_create</code> instead of ingest; for multi-step runs, <code>run_workflow</code> can batch steps 3 to 9 into one server call.</p>      <div class="doc-li"><b>wf_ingest</b> · <code>POST /v1/sessions/ingest</code><br />
         <span class="note">Loads CSV, columnar JSON or Base64 XLSX into an isolated Float64 session (30-minute TTL). Returns session_id; pass it on every later call.</span>
-        <div class="codeblock"><button class="copybtn" type="button" data-msg="Copied wf_ingest request">COPY</button>
+        <div class="codeblock"><div class="cb-bar"><button class="copybtn" type="button" data-msg="Copied wf_ingest request">COPY</button></div>
         <pre class="doc-pre">{&quot;csv_text&quot;: &quot;&lt;file contents&gt;&quot;, &quot;frequency&quot;: &quot;A&quot;}</pre></div>
       </div>
       <div class="doc-li"><b>wf_inspect</b> · <code>GET /v1/sessions/{sid}/series</code><br />
         <span class="note">Verify the raw data is exactly as intended: values, index, sample window. Agents confirm the data before any statistics.</span>
-        <div class="codeblock"><button class="copybtn" type="button" data-msg="Copied wf_inspect request">COPY</button>
+        <div class="codeblock"><div class="cb-bar"><button class="copybtn" type="button" data-msg="Copied wf_inspect request">COPY</button></div>
         <pre class="doc-pre">?sample_start=1980&amp;sample_end=2024</pre></div>
       </div>
       <div class="doc-li"><b>wf_transform</b> · <code>POST /v1/sessions/{sid}/transform</code><br />
         <span class="note">Every derived series (natural log, log10, differences, growth rates, lags, moving averages) is created by the engine, never locally. Seeded nrnd()/rnd()/trend() draws and EViews-style recursive genr (with sample windows) generate simulated data natively; same seed + same formulas = bit-identical series.</span>
-        <div class="codeblock"><button class="copybtn" type="button" data-msg="Copied wf_transform request">COPY</button>
+        <div class="codeblock"><div class="cb-bar"><button class="copybtn" type="button" data-msg="Copied wf_transform request">COPY</button></div>
         <pre class="doc-pre">{&quot;expressions&quot;: [&quot;LN_GEF = log(GEF)&quot;, &quot;LN_PEF = log(PEF)&quot;, &quot;LN_INF = log(INF)&quot;, &quot;LN_TOP = log(TOP)&quot;], &quot;seed&quot;: 42}</pre></div>
       </div>
       <div class="doc-li"><b>describe_series</b> · <code>POST /v1/sessions/{sid}/describe</code><br />
         <span class="note">EViews-style descriptive statistics as float64 JSON plus a frozen monospace table. ALL requested series come back in ONE table, never split.</span>
-        <div class="codeblock"><button class="copybtn" type="button" data-msg="Copied describe_series request">COPY</button>
+        <div class="codeblock"><div class="cb-bar"><button class="copybtn" type="button" data-msg="Copied describe_series request">COPY</button></div>
         <pre class="doc-pre">{&quot;series&quot;: [&quot;RGP&quot;, &quot;GEF&quot;, &quot;PEF&quot;, &quot;FDI&quot;, &quot;INF&quot;, &quot;TOP&quot;]}</pre></div>
       </div>
       <div class="doc-li"><b>chart_series</b> · <code>POST /v1/sessions/{sid}/chart</code><br />
         <span class="note">Trend analysis: individual:true renders ONE separate EViews-styled chart per variable (never a clustered overlay). Returns PNG base64 plus metadata.</span>
-        <div class="codeblock"><button class="copybtn" type="button" data-msg="Copied chart_series request">COPY</button>
+        <div class="codeblock"><div class="cb-bar"><button class="copybtn" type="button" data-msg="Copied chart_series request">COPY</button></div>
         <pre class="doc-pre">{&quot;series&quot;: [&quot;RGP&quot;,&quot;LN_GEF&quot;,&quot;LN_PEF&quot;,&quot;LN_INF&quot;,&quot;LN_TOP&quot;,&quot;FDI&quot;], &quot;individual&quot;: true, &quot;title&quot;: &quot;Trend of {series}, 1980-2024&quot;}</pre></div>
       </div>
       <div class="doc-li"><b>test_unit_root</b> · <code>POST /v1/sessions/{sid}/unit-root</code><br />
         <span class="note">ADF, DF-GLS, PP, KPSS, Zivot-Andrews, Ng-Perron across levels and differences. Every requested test renders its own frozen EViews table sections, grouped by test; pass include_tables:false for a compact JSON-only payload. PP p-values use the same MacKinnon one-sided surface as ADF, matching EViews.</span>
-        <div class="codeblock"><button class="copybtn" type="button" data-msg="Copied test_unit_root request">COPY</button>
+        <div class="codeblock"><div class="cb-bar"><button class="copybtn" type="button" data-msg="Copied test_unit_root request">COPY</button></div>
         <pre class="doc-pre">{&quot;series&quot;: [&quot;RGP&quot;], &quot;tests&quot;: [&quot;ADF&quot;]}
 # and separately:
 {&quot;series&quot;: [&quot;RGP&quot;], &quot;tests&quot;: [&quot;ZA&quot;]}</pre></div>
       </div>
       <div class="doc-li"><b>estimate_ardl</b> · <code>POST /v1/sessions/{sid}/estimate/ardl</code><br />
         <span class="note">Auto-lag ARDL + UECM + Pesaran (2001)/Narayan (2005) Bounds Test + delta-method long-run levels + ECM. 17 estimation tools cover OLS, TSLS, NARDL, QARDL, VAR, VECM, GARCH, ARFIMA, MIDAS, state-space, BVAR, threshold, Markov switching, local projections, panel.</span>
-        <div class="codeblock"><button class="copybtn" type="button" data-msg="Copied estimate_ardl request">COPY</button>
+        <div class="codeblock"><div class="cb-bar"><button class="copybtn" type="button" data-msg="Copied estimate_ardl request">COPY</button></div>
         <pre class="doc-pre">{&quot;dependent&quot;: &quot;RGP&quot;, &quot;regressors&quot;: [&quot;LN_GEF&quot;,&quot;LN_PEF&quot;,&quot;FDI&quot;,&quot;LN_INF&quot;,&quot;LN_TOP&quot;], &quot;equation_name&quot;: &quot;eq01&quot;, &quot;max_lag&quot;: 4, &quot;ic&quot;: &quot;aic&quot;}</pre></div>
       </div>
       <div class="doc-li"><b>run_diagnostics</b> · <code>POST /v1/sessions/{sid}/diagnostics</code><br />
         <span class="note">Breusch-Godfrey LM, BPG, White, ARCH-LM, Jarque-Bera, Ramsey RESET, VIF, Chow breakpoint, CUSUM/CUSUMSQ with 300-DPI stability plots. Pair with test_wald for coefficient restrictions.</span>
-        <div class="codeblock"><button class="copybtn" type="button" data-msg="Copied run_diagnostics request">COPY</button>
+        <div class="codeblock"><div class="cb-bar"><button class="copybtn" type="button" data-msg="Copied run_diagnostics request">COPY</button></div>
         <pre class="doc-pre">{&quot;equation_name&quot;: &quot;eq01&quot;}</pre></div>
       </div>
       <div class="doc-li"><b>export_spool</b> · <code>POST /v1/sessions/{sid}/export</code><br />
         <span class="note">Compile frozen EViews tables + 300-DPI figures to docx, xlsx, latex, rtf, html or an EViews-style PNG snapshot. render_table_png turns ANY tool table into an appendix-ready image.</span>
-        <div class="codeblock"><button class="copybtn" type="button" data-msg="Copied export_spool request">COPY</button>
+        <div class="codeblock"><div class="cb-bar"><button class="copybtn" type="button" data-msg="Copied export_spool request">COPY</button></div>
         <pre class="doc-pre">{&quot;equation_name&quot;: &quot;eq01&quot;, &quot;format&quot;: &quot;docx&quot;, &quot;title&quot;: &quot;ARDL Output&quot;}</pre></div>
       </div>
     </section>
@@ -513,14 +514,14 @@ Decision: Reject the null hypothesis at the 5% significance level.
       <h2 class="doc-h2">Platform integration</h2>
     <p class="doc-p">The same engine, reachable from every major agent platform:</p>
     <div class="doc-li"><b>Claude Code / Claude Desktop / any MCP client</b>
-      <div class="codeblock"><button class="copybtn" type="button" data-msg="Copied MCP install command">COPY</button>
+      <div class="codeblock"><div class="cb-bar"><button class="copybtn" type="button" data-msg="Copied MCP install command">COPY</button></div>
       <pre class="doc-pre">claude mcp add --transport http econocloud https://adukesdesign--econocloud-engine-econocloudgateway-web.us-east.modal.run/mcp</pre></div>
       or paste <code>mcp.json</code> into the client config (URL: <code>https://adukesdesign--econocloud-engine-econocloudgateway-web.us-east.modal.run/mcp</code>).</div>
     <div class="doc-li"><b>Codex CLI · Cursor · Windsurf · OpenClaw · Hermes · local agents</b> · point the client's MCP HTTP transport at <code>https://adukesdesign--econocloud-engine-econocloudgateway-web.us-east.modal.run/mcp</code>. The server is stateless per request; all 31 tools are self-describing.</div>
     <div class="doc-li"><b>ChatGPT / GPT actions · Gemini extensions</b> · import <code>GET /openapi.json</code> as the action schema, then follow the canonical workflow above. Rule 0 applies verbatim.</div>
     <div class="doc-li"><b>Web chat agents (ChatGPT, Gemini, Claude web)</b> · paste the Universal Handoff prompt from the landing page (Plate 05). The agent fetches <code>/agents.md</code> and proceeds on its own.</div>
     <div class="doc-li"><b>Plain REST</b> (curl, any language)
-      <div class="codeblock"><button class="copybtn" type="button" data-msg="Copied ingest curl">COPY</button>
+      <div class="codeblock"><div class="cb-bar"><button class="copybtn" type="button" data-msg="Copied ingest curl">COPY</button></div>
       <pre class="doc-pre">curl https://adukesdesign--econocloud-engine-econocloudgateway-web.us-east.modal.run/v1/sessions/ingest -X POST \
   -H &quot;Content-Type: application/json&quot; \
   -d &#x27;{&quot;csv_text&quot;:&quot;YEAR,RGP\n1980,4.20\n1981,5.12&quot;,&quot;frequency&quot;:&quot;A&quot;}&#x27;</pre></div></div>
