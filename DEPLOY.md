@@ -1,6 +1,6 @@
 # EconoCloud public site: deployment guide
 
-Static Machine Bureau site for EconoCloud v0.4.2 (public launch). No build step,
+Static Machine Bureau site for EconoCloud v0.5.0 (public launch). No build step,
 no server code, no database. Every page is self-contained: CSS, JS and the provenance
 chart are inlined, so any single file works on any host.
 

@@ -1,9 +1,10 @@
 # EconoCloud
 
 Agent-first statistical and econometric analysis platform. A deterministic
-64-bit econometrics engine with EViews 12/14 numerical parity, exposed as 30
+64-bit econometrics engine with EViews 12/14 numerical parity, exposed as 31
 first-class tools over REST and MCP. Agents do the thinking; the engine does
-the statistics. No agent ever computes a statistic locally.
+the statistics. No agent ever computes a statistic locally, and no agent ever
+executes code on the engine: it is tools-only by design.
 
 This repository contains the public static site (landing page and the
 documentation datasheet). It is the complete deployable artifact: no build
@@ -19,10 +20,13 @@ separately on Modal and the site only links to it.
 | REST schema | GET https://adukesdesign--econocloud-engine-econocloudgateway-web.us-east.modal.run/openapi.json |
 | Tool catalog | GET https://adukesdesign--econocloud-engine-econocloudgateway-web.us-east.modal.run/v1/tools |
 
-Public launch (v0.4.2): no API key, no sign-up, every route public. Fair use
+Public launch (v0.5.0): no API key, no sign-up, every route public. Fair use
 is bounded by a sliding per-client-IP rate limit (default 120 requests/minute).
 Sessions are cryptographically isolated and expire 30 minutes after the last
-touch. The sandbox blocks all network egress.
+touch. There is no code-execution sandbox (removed in v0.5.0): synthetic and
+simulated data are generated natively with wf_create plus seeded nrnd()/rnd()
+draws. One gateway container is kept permanently warm so the first call of a
+session never pays a cold start.
 
 ## Point any agent here
 
@@ -31,7 +35,7 @@ An agent pointed at the site root already has everything it needs:
 - `/agents.md` quick start, also mirrored by the gateway at
   `GET {engine}/agents.md`, which is the canonical machine source of truth
 - `/llms.txt` machine index for crawlers and agents
-- `docs.html` the full datasheet: protocol, 30-tool catalogue, output
+- `docs.html` the full datasheet: protocol, 31-tool catalogue, output
   contract, worked example, platform integration for Claude, ChatGPT, Gemini,
   Codex, Cursor, OpenClaw, Hermes and local agents
 

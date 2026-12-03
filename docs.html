@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>EconoCloud Datasheet: Complete Agent Specification (v0.4.2)</title>
-<meta name="description" content="Complete agent specification for EconoCloud: base URL, open access terms, discovery files, tool-only discipline, the 9-call workflow, all 30 tools, output contract, platform integration and parity policy." />
+<title>EconoCloud Datasheet: Complete Agent Specification (v0.5.0)</title>
+<meta name="description" content="Complete agent specification for EconoCloud: base URL, open access terms, discovery files, tool-only discipline, the 9-call workflow, all 31 tools, output contract, platform integration and parity policy." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23101014'/%3E%3Crect x='7' y='7' width='18' height='18' fill='%23E8490F'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" /><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 <style>
-/* ============ ECONOCLOUD · THE MACHINE BUREAU · v0.4.2 ============ */
+/* ============ ECONOCLOUD · THE MACHINE BUREAU · v0.5.0 ============ */
 :root{
   --ink:#101014;
   --body:#33333B;
@@ -101,8 +101,7 @@ h1{font-family:var(--f-head);font-weight:700;font-size:clamp(2.5rem,5.6vw,4.5rem
 .strip pre,.codeblock pre{margin:0;font-family:var(--f-mono);font-size:11.5px;line-height:1.7;color:var(--dark-code);white-space:pre;overflow-x:auto}
 .copybtn{font-family:var(--f-mono);font-size:10px;letter-spacing:.08em;border:1px solid #55555E;background:transparent;color:var(--dark-code);padding:4px 10px;cursor:pointer;text-transform:uppercase}
 .copybtn:hover{background:#F2F2F4;color:var(--ink);border-color:#F2F2F4}
-.cb-bar{display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:7px 9px;border-bottom:1px solid #3A3A44;background:var(--ink)}
-.doc-li .codeblock{border:1px solid var(--ink)}
+.codeblock .copybtn{position:absolute;top:8px;right:8px;z-index:2}
 
 /* ---- numbered plates ---- */
 .sec{border-bottom:1px solid var(--ink);padding:54px 0;scroll-margin-top:12px}
@@ -137,7 +136,7 @@ table.plate{width:100%;border-collapse:collapse;font-family:var(--f-mono);font-s
 .cat-row{padding:7px 0;border-bottom:1px solid #EFEFF1}
 .cat-row:last-child{border-bottom:0}
 .cat-row .nm{font-family:var(--f-head);font-weight:600;font-size:13.5px}
-.cat-row .ep{font-family:var(--f-mono);font-size:9.5px;color:var(--mut);margin-top:2px;white-space:normal;overflow-wrap:anywhere}
+.cat-row .ep{font-family:var(--f-mono);font-size:9.5px;color:var(--mut);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* ---- provenance ---- */
 .prov{display:grid;grid-template-columns:1fr;gap:32px}
@@ -206,7 +205,7 @@ code{font-family:var(--f-mono);font-size:.84em;background:#F2F2F4;padding:1px 5p
 
 /* ---- print ---- */
 @media print{
-  .notice,.cb-bar,.hd-nav,.toast,.btn{display:none!important}
+  .notice,.copybtn,.hd-nav,.toast,.btn{display:none!important}
   body{background:#fff}
 }
 </style>
@@ -216,7 +215,7 @@ code{font-family:var(--f-mono);font-size:.84em;background:#F2F2F4;padding:1px 5p
 <div class="notice">
   <div class="wrap notice-in">
     <span class="lbl">Datasheet</span>
-    <span class="mut">DOC NO. ECN-DOCS-0.4.2 · PUBLIC LAUNCH · every route is open</span>
+    <span class="mut">DOC NO. ECN-DOCS-0.5.0 · PUBLIC LAUNCH · every route is open</span>
     <span class="push"></span>
     <span class="mut">CANONICAL MACHINE DOCS:</span>
     <a href="https://adukesdesign--econocloud-engine-econocloudgateway-web.us-east.modal.run/llms-full.txt" target="_blank" rel="noopener">/llms-full.txt</a>
@@ -230,7 +229,7 @@ code{font-family:var(--f-mono);font-size:.84em;background:#F2F2F4;padding:1px 5p
     <div class="hd-left">
       <span class="hd-sig">ECN/CLD</span>
       <span class="hd-title">Datasheet · Complete Agent Specification</span>
-      <span class="tick hd-tag">DOC NO. ECN-DOCS-0.4.2 · PUBLIC LAUNCH</span>
+      <span class="tick hd-tag">DOC NO. ECN-DOCS-0.5.0 · PUBLIC LAUNCH</span>
     </div>
     <nav class="hd-nav">
       <a href="index.html#protocol">Protocol</a>
@@ -248,11 +247,11 @@ code{font-family:var(--f-mono);font-size:.84em;background:#F2F2F4;padding:1px 5p
         <a href="#d1"><span><span class="no">01</span> · Discovery files</span><span class="no">→</span></a>
         <a href="#d2"><span><span class="no">02</span> · Rule 0: tool-only discipline</span><span class="no">→</span></a>
         <a href="#d3"><span><span class="no">03</span> · Canonical workflow</span><span class="no">→</span></a>
-        <a href="#d4"><span><span class="no">04</span> · Tool catalogue (30)</span><span class="no">→</span></a>
+        <a href="#d4"><span><span class="no">04</span> · Tool catalogue (31)</span><span class="no">→</span></a>
         <a href="#d5"><span><span class="no">05</span> · Output contract</span><span class="no">→</span></a>
         <a href="#d6"><span><span class="no">06</span> · Worked example (real run)</span><span class="no">→</span></a>
         <a href="#d7"><span><span class="no">07</span> · Platform integration</span><span class="no">→</span></a>
-        <a href="#d8"><span><span class="no">08</span> · Lifecycle, jobs &amp; sandbox</span><span class="no">→</span></a>
+        <a href="#d8"><span><span class="no">08</span> · Lifecycle, jobs &amp;amp; batching</span><span class="no">→</span></a>
         <a href="#d9"><span><span class="no">09</span> · Parity &amp; citation policy</span><span class="no">→</span></a>
     </nav>
     <div class="docmeta">
@@ -266,8 +265,8 @@ code{font-family:var(--f-mono);font-size:.84em;background:#F2F2F4;padding:1px 5p
   <article>
     <section class="doc-sec" id="d0">
       <h2 class="doc-h2">Access</h2>
-    <p class="doc-p">EconoCloud is live at <code>https://adukesdesign--econocloud-engine-econocloudgateway-web.us-east.modal.run</code>. Two transports, one engine: <b>REST</b> under <code>/v1</code> and <b>MCP</b> (Streamable HTTP) at <code>POST /mcp</code> with 30 first-class tools.</p>
-    <p class="doc-p"><b>Open launch terms (v0.4.2).</b> No API key. No sign-up. Every route is served unauthenticated; abuse is bounded by a sliding per-client-IP rate limit (default 120 requests/minute). Sessions are cryptographically isolated and expire 30 minutes after the last touch. The network-isolated sandbox (<code>run_sandbox_script</code>) blocks all egress.</p>
+    <p class="doc-p">EconoCloud is live at <code>https://adukesdesign--econocloud-engine-econocloudgateway-web.us-east.modal.run</code>. Two transports, one engine: <b>REST</b> under <code>/v1</code> and <b>MCP</b> (Streamable HTTP) at <code>POST /mcp</code> with 31 first-class tools.</p>
+    <p class="doc-p"><b>Open launch terms (v0.5.0).</b> No API key. No sign-up. Every route is served unauthenticated; abuse is bounded by a sliding per-client-IP rate limit (default 120 requests/minute). Sessions are cryptographically isolated and expire 30 minutes after the last touch. The engine is tools-only by design: there is no code-execution sandbox (it was removed in v0.5.0), one container is kept permanently warm, and every tool carries MCP annotations (readOnlyHint on the 25 non-mutating tools).</p>
     <pre class="doc-pre">Base URL    https://adukesdesign--econocloud-engine-econocloudgateway-web.us-east.modal.run
 MCP         POST https://adukesdesign--econocloud-engine-econocloudgateway-web.us-east.modal.run/mcp   (Streamable HTTP)
 REST        /v1/sessions/...
@@ -282,7 +281,7 @@ Auth        none (PUBLIC LAUNCH); X-API-Key only on private deployments</pre>
       <tbody>
       <tr><td><code>agents.md</code></td><td>Integration and protocol guide served by the gateway</td><td style="white-space:nowrap"><a href="https://adukesdesign--econocloud-engine-econocloudgateway-web.us-east.modal.run/agents.md" target="_blank" rel="noopener">open ↗</a></td></tr>
       <tr><td><code>llms.txt</code></td><td>Short-form machine index</td><td style="white-space:nowrap"><a href="https://adukesdesign--econocloud-engine-econocloudgateway-web.us-east.modal.run/llms.txt" target="_blank" rel="noopener">open ↗</a></td></tr>
-      <tr><td><code>llms-full.txt</code></td><td>Complete 30-tool specification</td><td style="white-space:nowrap"><a href="https://adukesdesign--econocloud-engine-econocloudgateway-web.us-east.modal.run/llms-full.txt" target="_blank" rel="noopener">open ↗</a></td></tr>
+      <tr><td><code>llms-full.txt</code></td><td>Complete 31-tool specification</td><td style="white-space:nowrap"><a href="https://adukesdesign--econocloud-engine-econocloudgateway-web.us-east.modal.run/llms-full.txt" target="_blank" rel="noopener">open ↗</a></td></tr>
       <tr><td><code>SKILL.md</code></td><td>Drop-in agent skill</td><td style="white-space:nowrap"><a href="https://adukesdesign--econocloud-engine-econocloudgateway-web.us-east.modal.run/SKILL.md" target="_blank" rel="noopener">open ↗</a></td></tr>
       <tr><td><code>mcp.json</code></td><td>MCP client config (Streamable HTTP)</td><td style="white-space:nowrap"><a href="https://adukesdesign--econocloud-engine-econocloudgateway-web.us-east.modal.run/mcp.json" target="_blank" rel="noopener">open ↗</a></td></tr>
       </tbody>
@@ -296,61 +295,62 @@ Auth        none (PUBLIC LAUNCH); X-API-Key only on private deployments</pre>
     </section>
     <section class="doc-sec" id="d3">
       <h2 class="doc-h2">Canonical workflow</h2>
-<p class="doc-p">The nine-step lifecycle every agent follows. Requests below are real endpoints with real field names.</p>      <div class="doc-li"><b>wf_ingest</b> · <code>POST /v1/sessions/ingest</code><br />
+<p class="doc-p">The nine-step lifecycle every agent follows. Requests below are real endpoints with real field names. For synthetic or simulated data, start from <code>wf_create</code> instead of ingest; for multi-step runs, <code>run_workflow</code> can batch steps 3 to 9 into one server call.</p>      <div class="doc-li"><b>wf_ingest</b> · <code>POST /v1/sessions/ingest</code><br />
         <span class="note">Loads CSV, columnar JSON or Base64 XLSX into an isolated Float64 session (30-minute TTL). Returns session_id; pass it on every later call.</span>
-        <div class="codeblock"><div class="cb-bar"><button class="copybtn" type="button" data-msg="Copied wf_ingest request">COPY</button></div>
+        <div class="codeblock"><button class="copybtn" type="button" data-msg="Copied wf_ingest request">COPY</button>
         <pre class="doc-pre">{&quot;csv_text&quot;: &quot;&lt;file contents&gt;&quot;, &quot;frequency&quot;: &quot;A&quot;}</pre></div>
       </div>
       <div class="doc-li"><b>wf_inspect</b> · <code>GET /v1/sessions/{sid}/series</code><br />
         <span class="note">Verify the raw data is exactly as intended: values, index, sample window. Agents confirm the data before any statistics.</span>
-        <div class="codeblock"><div class="cb-bar"><button class="copybtn" type="button" data-msg="Copied wf_inspect request">COPY</button></div>
+        <div class="codeblock"><button class="copybtn" type="button" data-msg="Copied wf_inspect request">COPY</button>
         <pre class="doc-pre">?sample_start=1980&amp;sample_end=2024</pre></div>
       </div>
       <div class="doc-li"><b>wf_transform</b> · <code>POST /v1/sessions/{sid}/transform</code><br />
-        <span class="note">Every derived series (natural log, log10, differences, growth rates, lags, moving averages) is created by the engine, never locally.</span>
-        <div class="codeblock"><div class="cb-bar"><button class="copybtn" type="button" data-msg="Copied wf_transform request">COPY</button></div>
-        <pre class="doc-pre">{&quot;assignments&quot;: [&quot;LN_GEF = log(GEF)&quot;, &quot;LN_PEF = log(PEF)&quot;, &quot;LN_INF = log(INF)&quot;, &quot;LN_TOP = log(TOP)&quot;]}</pre></div>
+        <span class="note">Every derived series (natural log, log10, differences, growth rates, lags, moving averages) is created by the engine, never locally. Seeded nrnd()/rnd()/trend() draws and EViews-style recursive genr (with sample windows) generate simulated data natively; same seed + same formulas = bit-identical series.</span>
+        <div class="codeblock"><button class="copybtn" type="button" data-msg="Copied wf_transform request">COPY</button>
+        <pre class="doc-pre">{&quot;expressions&quot;: [&quot;LN_GEF = log(GEF)&quot;, &quot;LN_PEF = log(PEF)&quot;, &quot;LN_INF = log(INF)&quot;, &quot;LN_TOP = log(TOP)&quot;], &quot;seed&quot;: 42}</pre></div>
       </div>
       <div class="doc-li"><b>describe_series</b> · <code>POST /v1/sessions/{sid}/describe</code><br />
         <span class="note">EViews-style descriptive statistics as float64 JSON plus a frozen monospace table. ALL requested series come back in ONE table, never split.</span>
-        <div class="codeblock"><div class="cb-bar"><button class="copybtn" type="button" data-msg="Copied describe_series request">COPY</button></div>
+        <div class="codeblock"><button class="copybtn" type="button" data-msg="Copied describe_series request">COPY</button>
         <pre class="doc-pre">{&quot;series&quot;: [&quot;RGP&quot;, &quot;GEF&quot;, &quot;PEF&quot;, &quot;FDI&quot;, &quot;INF&quot;, &quot;TOP&quot;]}</pre></div>
       </div>
       <div class="doc-li"><b>chart_series</b> · <code>POST /v1/sessions/{sid}/chart</code><br />
         <span class="note">Trend analysis: individual:true renders ONE separate EViews-styled chart per variable (never a clustered overlay). Returns PNG base64 plus metadata.</span>
-        <div class="codeblock"><div class="cb-bar"><button class="copybtn" type="button" data-msg="Copied chart_series request">COPY</button></div>
+        <div class="codeblock"><button class="copybtn" type="button" data-msg="Copied chart_series request">COPY</button>
         <pre class="doc-pre">{&quot;series&quot;: [&quot;RGP&quot;,&quot;LN_GEF&quot;,&quot;LN_PEF&quot;,&quot;LN_INF&quot;,&quot;LN_TOP&quot;,&quot;FDI&quot;], &quot;individual&quot;: true, &quot;title&quot;: &quot;Trend of {series}, 1980-2024&quot;}</pre></div>
       </div>
       <div class="doc-li"><b>test_unit_root</b> · <code>POST /v1/sessions/{sid}/unit-root</code><br />
-        <span class="note">ADF, DF-GLS, PP, KPSS, Zivot-Andrews, Ng-Perron across levels and differences. Request tests individually when outputs must be reported separately; sections are always grouped by test.</span>
-        <div class="codeblock"><div class="cb-bar"><button class="copybtn" type="button" data-msg="Copied test_unit_root request">COPY</button></div>
+        <span class="note">ADF, DF-GLS, PP, KPSS, Zivot-Andrews, Ng-Perron across levels and differences. Every requested test renders its own frozen EViews table sections, grouped by test; pass include_tables:false for a compact JSON-only payload. PP p-values use the same MacKinnon one-sided surface as ADF, matching EViews.</span>
+        <div class="codeblock"><button class="copybtn" type="button" data-msg="Copied test_unit_root request">COPY</button>
         <pre class="doc-pre">{&quot;series&quot;: [&quot;RGP&quot;], &quot;tests&quot;: [&quot;ADF&quot;]}
 # and separately:
 {&quot;series&quot;: [&quot;RGP&quot;], &quot;tests&quot;: [&quot;ZA&quot;]}</pre></div>
       </div>
       <div class="doc-li"><b>estimate_ardl</b> · <code>POST /v1/sessions/{sid}/estimate/ardl</code><br />
         <span class="note">Auto-lag ARDL + UECM + Pesaran (2001)/Narayan (2005) Bounds Test + delta-method long-run levels + ECM. 17 estimation tools cover OLS, TSLS, NARDL, QARDL, VAR, VECM, GARCH, ARFIMA, MIDAS, state-space, BVAR, threshold, Markov switching, local projections, panel.</span>
-        <div class="codeblock"><div class="cb-bar"><button class="copybtn" type="button" data-msg="Copied estimate_ardl request">COPY</button></div>
+        <div class="codeblock"><button class="copybtn" type="button" data-msg="Copied estimate_ardl request">COPY</button>
         <pre class="doc-pre">{&quot;dependent&quot;: &quot;RGP&quot;, &quot;regressors&quot;: [&quot;LN_GEF&quot;,&quot;LN_PEF&quot;,&quot;FDI&quot;,&quot;LN_INF&quot;,&quot;LN_TOP&quot;], &quot;equation_name&quot;: &quot;eq01&quot;, &quot;max_lag&quot;: 4, &quot;ic&quot;: &quot;aic&quot;}</pre></div>
       </div>
       <div class="doc-li"><b>run_diagnostics</b> · <code>POST /v1/sessions/{sid}/diagnostics</code><br />
         <span class="note">Breusch-Godfrey LM, BPG, White, ARCH-LM, Jarque-Bera, Ramsey RESET, VIF, Chow breakpoint, CUSUM/CUSUMSQ with 300-DPI stability plots. Pair with test_wald for coefficient restrictions.</span>
-        <div class="codeblock"><div class="cb-bar"><button class="copybtn" type="button" data-msg="Copied run_diagnostics request">COPY</button></div>
+        <div class="codeblock"><button class="copybtn" type="button" data-msg="Copied run_diagnostics request">COPY</button>
         <pre class="doc-pre">{&quot;equation_name&quot;: &quot;eq01&quot;}</pre></div>
       </div>
       <div class="doc-li"><b>export_spool</b> · <code>POST /v1/sessions/{sid}/export</code><br />
         <span class="note">Compile frozen EViews tables + 300-DPI figures to docx, xlsx, latex, rtf, html or an EViews-style PNG snapshot. render_table_png turns ANY tool table into an appendix-ready image.</span>
-        <div class="codeblock"><div class="cb-bar"><button class="copybtn" type="button" data-msg="Copied export_spool request">COPY</button></div>
+        <div class="codeblock"><button class="copybtn" type="button" data-msg="Copied export_spool request">COPY</button>
         <pre class="doc-pre">{&quot;equation_name&quot;: &quot;eq01&quot;, &quot;format&quot;: &quot;docx&quot;, &quot;title&quot;: &quot;ARDL Output&quot;}</pre></div>
       </div>
     </section>
     <section class="doc-sec" id="d4">
       <h2 class="doc-h2">Tool catalogue (30)</h2>
-<p class="doc-p">30 tools in 18 categories, identical over REST and MCP. Summaries below are the live strings served by <code>GET /v1/tools</code>.</p>    <span class="chip">WORKFILE <b>· 3</b></span>
+<p class="doc-p">31 tools in 18 categories, identical over REST and MCP. Summaries below are the live strings served by <code>GET /v1/tools</code>.</p>    <span class="chip">WORKFILE <b>· 4</b></span>
     <div class="tscroll"><table class="doc-table"><tbody>
       <tr><td style="white-space:nowrap"><b>wf_ingest</b></td><td><code>POST /v1/sessions/ingest</code></td><td>Ingest CSV, columnar JSON, or Base64 XLSX into a cryptographically isolated 30-minute Float64 session.</td></tr>
-      <tr><td style="white-space:nowrap"><b>wf_transform</b></td><td><code>POST /v1/sessions/{session_id}/transform</code></td><td>Evaluate EViews-style formulas (log, log10, d, dlog, exp, movav, cumsum, lags/leads, arithmetic) in 64-bit precision. Agents never transform data locally.</td></tr>
-      <tr><td style="white-space:nowrap"><b>wf_inspect</b></td><td><code>GET /v1/sessions/{session_id}/series</code></td><td>Inspect workfile series values and apply EViews sample slices (sample_start, sample_end).</td></tr>
+      <tr><td style="white-space:nowrap"><b>wf_create</b></td><td><code>POST /v1/sessions/create-workfile</code></td><td>Create an empty dated workfile (EViews wfcreate): annual, quarterly, monthly, or undated. Combine with wf_transform nrnd()/rnd() to generate synthetic or simulated data natively; no CSV date columns, no code execution.</td></tr>
+      <tr><td style="white-space:nowrap"><b>wf_transform</b></td><td><code>POST /v1/sessions/{session_id}/transform</code></td><td>Evaluate EViews-style formulas (log, log10, d, dlog, exp, movav, cumsum, lags/leads, arithmetic, trend(), seeded nrnd()/rnd() draws and EViews-style recursive genr with sample windows) in 64-bit precision. Agents never transform or generate data locally.</td></tr>
+      <tr><td style="white-space:nowrap"><b>wf_inspect</b></td><td><code>GET /v1/sessions/{session_id}/series</code></td><td>Inspect workfile series values and apply EViews sample slices (sample_start, sample_end); mode='summary' returns schema plus head/tail without the full raw arrays (keeps agent context small).</td></tr>
     </tbody></table></div>
     <span class="chip">EXPLORATION <b>· 1</b></span>
     <div class="tscroll"><table class="doc-table"><tbody>
@@ -372,7 +372,7 @@ Auth        none (PUBLIC LAUNCH); X-API-Key only on private deployments</pre>
     </tbody></table></div>
     <span class="chip">STATIONARITY <b>· 1</b></span>
     <div class="tscroll"><table class="doc-table"><tbody>
-      <tr><td style="white-space:nowrap"><b>test_unit_root</b></td><td><code>POST /v1/sessions/{session_id}/unit-root</code></td><td>Run ADF, DF-GLS, Phillips-Perron, KPSS, Zivot-Andrews, and Ng-Perron (2001) across levels and differences; request tests individually (tests=["ADF"] or tests=["ZA"]) to keep ADF and Zivot-Andrews outputs fully separate. Returned EViews table sections are always grouped by test.</td></tr>
+      <tr><td style="white-space:nowrap"><b>test_unit_root</b></td><td><code>POST /v1/sessions/{session_id}/unit-root</code></td><td>Run ADF, DF-GLS, Phillips-Perron, KPSS, Zivot-Andrews, and Ng-Perron (2001) across levels and differences. Every requested test renders its own frozen EViews table sections, always grouped by test (ADF, PP, KPSS, DF-GLS, ZA, Ng-Perron); pass include_tables=false for a compact JSON-only payload. PP p-values use the same MacKinnon one-sided surface as ADF, matching EViews.</td></tr>
     </tbody></table></div>
     <span class="chip">SINGLE EQUATION <b>· 2</b></span>
     <div class="tscroll"><table class="doc-table"><tbody>
@@ -426,19 +426,19 @@ Auth        none (PUBLIC LAUNCH); X-API-Key only on private deployments</pre>
       <tr><td style="white-space:nowrap"><b>submit_async_job</b></td><td><code>POST /v1/jobs/submit</code></td><td>Queue heavy Wild Cluster Bootstrap, ARDL grid search, or batch forecast workloads for background execution.</td></tr>
       <tr><td style="white-space:nowrap"><b>poll_async_job</b></td><td><code>GET /v1/jobs/{job_id}</code></td><td>Poll status and retrieve completed results for an asynchronous background job.</td></tr>
     </tbody></table></div>
-    <span class="chip">SANDBOX <b>· 1</b></span>
+    <span class="chip">WORKFLOW <b>· 1</b></span>
     <div class="tscroll"><table class="doc-table"><tbody>
-      <tr><td style="white-space:nowrap"><b>run_sandbox_script</b></td><td><code>POST /v1/sessions/{session_id}/sandbox/run</code></td><td>Execute custom Python/Polars/NumPy analysis inside a network-isolated Modal Sandbox (block_network=True).</td></tr>
+      <tr><td style="white-space:nowrap"><b>run_workflow</b></td><td><code>POST /v1/sessions/{session_id}/workflow</code></td><td>Execute a sequence of session-scoped tool calls (transform, unit-root, estimate, diagnostics, chart, export) server-side in ONE request: the EViews .prg analogue. Fail-fast reporting per step; compact agent_payload-only responses by default.</td></tr>
     </tbody></table></div>
     </section>
     <section class="doc-sec" id="d5">
       <h2 class="doc-h2">Output contract</h2>
     <p class="doc-p">Every estimation tool returns <b>both</b> layers:</p>
     <div class="doc-li"><b>agent_payload</b> · unrounded float64 numbers for the machine layer: coefficients, standard errors, t-stats, p-values, verdict booleans.</div>
-    <div class="doc-li"><b>eviews_table_view</b> · a frozen monospace 3-zone table identical in layout to EViews 12/14 output, with Decision verdict lines. <code>eviews_table_sections</code> carries the same output split into titled sections, grouped by test (all ADF sections first, then all Zivot-Andrews sections).</div>
+    <div class="doc-li"><b>eviews_table_view</b> · a frozen monospace 3-zone table identical in layout to EViews 12/14 output, with Decision verdict lines. <code>eviews_table_sections</code> carries the same output split into titled sections, grouped by test (all ADF sections first, then all PP, KPSS, DF-GLS, ZA and Ng-Perron sections).</div>
     <div class="doc-li"><b>Images</b> · <code>chart_series</code>, diagnostics views and <code>render_table_png</code> return base64 PNGs at 220 to 300 DPI with width/height metadata.</div>
     <div class="doc-li"><b>Exports</b> · <code>export_spool</code> formats: docx, xlsx, latex, rtf, html, png.</div>
-    <p class="note"><b>Presentation guarantees built into the engine (v0.4.x)</b>: descriptive statistics arrive as ONE table; trend charts support one-chart-per-variable via <code>individual:true</code>; ADF and Zivot-Andrews can be requested and rendered separately; rendered table PNGs auto-wrap so no text overflows the frame.</p>
+    <p class="note"><b>Presentation guarantees built into the engine (v0.5.0)</b>: descriptive statistics arrive as ONE table; trend charts support one-chart-per-variable via <code>individual:true</code>; every unit-root test renders its own separately requestable sections; rendered table PNGs auto-wrap so no text overflows the frame; <code>wf_inspect</code> has a compact summary mode and <code>run_workflow</code> batches whole analyses into one call.</p>
     </section>
     <section class="doc-sec" id="d6">
       <h2 class="doc-h2">Worked example (real run)</h2>
@@ -513,14 +513,14 @@ Decision: Reject the null hypothesis at the 5% significance level.
       <h2 class="doc-h2">Platform integration</h2>
     <p class="doc-p">The same engine, reachable from every major agent platform:</p>
     <div class="doc-li"><b>Claude Code / Claude Desktop / any MCP client</b>
-      <div class="codeblock"><div class="cb-bar"><button class="copybtn" type="button" data-msg="Copied MCP install command">COPY</button></div>
+      <div class="codeblock"><button class="copybtn" type="button" data-msg="Copied MCP install command">COPY</button>
       <pre class="doc-pre">claude mcp add --transport http econocloud https://adukesdesign--econocloud-engine-econocloudgateway-web.us-east.modal.run/mcp</pre></div>
       or paste <code>mcp.json</code> into the client config (URL: <code>https://adukesdesign--econocloud-engine-econocloudgateway-web.us-east.modal.run/mcp</code>).</div>
-    <div class="doc-li"><b>Codex CLI · Cursor · Windsurf · OpenClaw · Hermes · local agents</b> · point the client's MCP HTTP transport at <code>https://adukesdesign--econocloud-engine-econocloudgateway-web.us-east.modal.run/mcp</code>. The server is stateless per request; all 30 tools are self-describing.</div>
+    <div class="doc-li"><b>Codex CLI · Cursor · Windsurf · OpenClaw · Hermes · local agents</b> · point the client's MCP HTTP transport at <code>https://adukesdesign--econocloud-engine-econocloudgateway-web.us-east.modal.run/mcp</code>. The server is stateless per request; all 31 tools are self-describing.</div>
     <div class="doc-li"><b>ChatGPT / GPT actions · Gemini extensions</b> · import <code>GET /openapi.json</code> as the action schema, then follow the canonical workflow above. Rule 0 applies verbatim.</div>
     <div class="doc-li"><b>Web chat agents (ChatGPT, Gemini, Claude web)</b> · paste the Universal Handoff prompt from the landing page (Plate 05). The agent fetches <code>/agents.md</code> and proceeds on its own.</div>
     <div class="doc-li"><b>Plain REST</b> (curl, any language)
-      <div class="codeblock"><div class="cb-bar"><button class="copybtn" type="button" data-msg="Copied ingest curl">COPY</button></div>
+      <div class="codeblock"><button class="copybtn" type="button" data-msg="Copied ingest curl">COPY</button>
       <pre class="doc-pre">curl https://adukesdesign--econocloud-engine-econocloudgateway-web.us-east.modal.run/v1/sessions/ingest -X POST \
   -H &quot;Content-Type: application/json&quot; \
   -d &#x27;{&quot;csv_text&quot;:&quot;YEAR,RGP\n1980,4.20\n1981,5.12&quot;,&quot;frequency&quot;:&quot;A&quot;}&#x27;</pre></div></div>
@@ -529,7 +529,8 @@ Decision: Reject the null hypothesis at the 5% significance level.
       <h2 class="doc-h2">Lifecycle, jobs &amp; sandbox</h2>
     <div class="doc-li"><b>Sessions</b> · cryptographically isolated, 30-minute TTL, refreshed on touch. Store <code>session_id</code> from ingest.</div>
     <div class="doc-li"><b>Async jobs</b> · heavy Wild cluster bootstrap, ARDL grid search and batch forecasts queue via <code>submit_async_job</code> and complete via <code>poll_async_job</code>.</div>
-    <div class="doc-li"><b>Sandbox</b> · <code>run_sandbox_script</code> runs custom Python inside a Modal sandbox with <code>block_network=True</code>. For data inspection and document assembly only, never for statistics.</div>
+    <div class="doc-li"><b>Data generation (no sandbox, by design)</b> · <code>wf_create</code> makes an empty dated workfile (A/Q/M/U); <code>wf_transform</code> fills it with seeded <code>nrnd()</code>, <code>rnd()</code>, <code>trend()</code> and recursive genr. Agents never execute code on this engine.</div>
+    <div class="doc-li"><b>Batching</b> · <code>run_workflow</code> executes a list of <code>[{"tool", "args"}]</code> steps server-side in ONE request (the EViews .prg analogue). Fail-fast per step; compact agent_payload-only responses by default.</div>
     <div class="doc-li"><b>Errors</b> · 404 unknown session, 422 validation or expression errors with precise messages, 429 rate limit (retry within one minute), 413 payload too large.</div>
     </section>
     <section class="doc-sec" id="d9">
@@ -542,7 +543,7 @@ Decision: Reject the null hypothesis at the 5% significance level.
     <p class="note"><b>Citation contract</b>: reference the engine version and the tool call in any published table. The engine is deterministic and bit-for-bit reproducible on re-run.</p>
     </section>
     <div style="margin-top:40px;border-top:2px solid var(--ink);padding-top:16px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px">
-      <span class="tick" style="color:var(--mut)">ECONOCLOUD · DOC ECN-DOCS-0.4.2 · DETERMINISTIC FLOAT64 · EVIEWS 12/14 PARITY</span>
+      <span class="tick" style="color:var(--mut)">ECONOCLOUD · DOC ECN-DOCS-0.5.0 · DETERMINISTIC FLOAT64 · EVIEWS 12/14 PARITY</span>
       <a class="btn" href="index.html" style="padding:10px 16px">← BACK TO LANDING</a>
     </div>
   </article>
